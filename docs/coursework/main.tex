@@ -1,0 +1,53 @@
+% Курсова з дисципліни «Моделювання систем»: титул + пояснювальна записка.
+% Склад розділів -- за таблицею 1.1 методички курсової; оформлення -- за її п. 4.5.
+\documentclass[coursework]{kpi-thesis}
+\usepackage{kpi-thesis-titles}
+\usepackage{pdflscape} % альбомна сторінка для широкого рисунка (п. 4.5 дозволяє поворот на 90°)
+\kpisetup{bibliography=biblatex, bib-resource=sources.bib}
+\kpisetup{
+  left-margin = 20mm,  % п. 4.5: поля 2 см з усіх боків
+  hyphenation = false, % п. 4.5: переноси слів не використовувати
+}
+% Обсяги з таблиці 1.1 методички: вступ 0,5--2 с., розділи 2--15 с., основна частина 30--70 с.
+% check: intro-pages=1-2, chapter-pages=2-15, main-pages=30-70
+\kpiset{
+  title         = {Імітаційна модель магістрального каналу передачі даних на основі формалізму Петрі-об'єктної моделі},
+  discipline    = {Моделювання систем. Курсова робота},
+  group         = {\todo{ІП-XX}},
+  course        = {\todo{III}},
+  gender        = {m},
+  student       = {\todo{Прізвище Ім'я По батькові}},
+  gradebook     = {\todo{номер залікової книжки}},
+  advisor       = {\todo{посада, науковий ступінь, Прізвище І. П.}},
+  year          = {2026},
+}
+
+\begin{document}
+\kpiCourseworkTitle
+\mainmatter
+
+\input{chapters/00-task}
+\input{chapters/00-abstract}
+\tableofcontents
+
+\input{chapters/00-intro}
+\input{chapters/01-conceptual}
+\input{chapters/02-formal}
+\input{chapters/03-implementation}
+\input{chapters/04-experiments}
+\input{chapters/05-interpretation}
+\input{chapters/99-conclusions}
+\printbibliography
+
+\appendices
+\appendix{Лістинг бібліотеки імітації Петрі-об'єктних моделей}
+\todo{лістинг}
+\appendix{Лістинг моделі магістрального каналу}
+\todo{лістинг}
+\appendix{Лістинг програм експериментального дослідження}
+\todo{лістинг}
+\appendix{Протокол подій}
+\todo{протокол подій}
+\appendix{Таблиця верифікації моделі}
+\todo{таблиця верифікації}
+\end{document}

@@ -1,4 +1,4 @@
-const IMG_BASE = 'https://raw.githubusercontent.com/University-Work-xXx-GloriousPhoenix-xXx/cmdes-coursework/feature/code/docs/report/';
+const IMG_BASE = process.env.IMG_BASE || '';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const inline = (s) => esc(s)

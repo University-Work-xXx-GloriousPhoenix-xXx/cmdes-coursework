@@ -1,0 +1,17 @@
+{
+  // just (docs/coursework) runs recipes with Git's sh/bash and uses sed/head/cygpath.
+  // Git\bin (bash, sh, git only) goes first so `bash` is not WSL's System32\bash.exe;
+  // Git\usr\bin goes last so Windows tools (find, sort) keep their usual meaning.
+  "terminal.integrated.env.windows": {
+    "PATH": "C:\\Program Files\\Git\\bin;${env:PATH};C:\\Program Files\\Git\\usr\\bin"
+  },
+
+  // LaTeX Workshop: build with docs/coursework/.latexmkrc (LuaLaTeX, output in build/).
+  // Same as docs/coursework/.vscode, which VS Code reads only when that folder is opened itself.
+  "latex-workshop.latex.recipes": [{ "name": "latexmk (kpi-thesis)", "tools": ["latexmk-kpi"] }],
+  "latex-workshop.latex.tools": [
+    { "name": "latexmk-kpi", "command": "latexmk", "args": ["-cd", "-silent", "%DOC%"] }
+  ],
+  "latex-workshop.latex.outDir": "%DIR%/build",
+  "latex-workshop.latex.autoClean.run": "never"
+}
