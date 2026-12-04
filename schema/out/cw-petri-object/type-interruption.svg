@@ -34,29 +34,29 @@ L 232.8 68.65
 " clip-path="url(#p2c8462ad2c)" style="fill: none; stroke: #000000; stroke-width: 1.1"/>
    </g>
    <g id="line2d_2">
-    <path d="M 247.2 68.65 
-L 326.4 68.65 
-" clip-path="url(#p2c8462ad2c)" style="fill: none; stroke: #000000; stroke-width: 1.1"/>
-   </g>
-   <g id="line2d_3">
     <path d="M 140 82.25 
 L 140 131.85 
 " clip-path="url(#p2c8462ad2c)" style="fill: none; stroke: #000000; stroke-width: 1.1"/>
    </g>
+   <g id="line2d_3">
+    <path d="M 140 231.05 
+L 140 181.45 
+" clip-path="url(#p2c8462ad2c)" style="fill: none; stroke-dasharray: 4.4,3.3; stroke-dashoffset: 0; stroke: #000000; stroke-width: 1.1"/>
+   </g>
    <g id="line2d_4">
+    <path d="M 247.2 68.65 
+L 326.4 68.65 
+" clip-path="url(#p2c8462ad2c)" style="fill: none; stroke: #000000; stroke-width: 1.1"/>
+   </g>
+   <g id="line2d_5">
     <path d="M 136.8 156.65 
 L 57.6 156.65 
 " clip-path="url(#p2c8462ad2c)" style="fill: none; stroke: #000000; stroke-width: 1.1"/>
    </g>
-   <g id="line2d_5">
+   <g id="line2d_6">
     <path d="M 143.2 156.65 
 L 222.4 156.65 
 " clip-path="url(#p2c8462ad2c)" style="fill: none; stroke: #000000; stroke-width: 1.1"/>
-   </g>
-   <g id="line2d_6">
-    <path d="M 140 231.05 
-L 140 181.45 
-" clip-path="url(#p2c8462ad2c)" style="fill: none; stroke-dasharray: 4.4,3.3; stroke-dashoffset: 0; stroke: #000000; stroke-width: 1.1"/>
    </g>
    <g id="patch_2">
     <path d="M 240.8 68.65 
@@ -66,37 +66,37 @@ z
 " clip-path="url(#p2c8462ad2c)"/>
    </g>
    <g id="patch_3">
-    <path d="M 334.4 68.65 
-L 326.4 72.01 
-L 326.4 65.29 
-z
-" clip-path="url(#p2c8462ad2c)"/>
-   </g>
-   <g id="patch_4">
     <path d="M 140 139.85 
 L 136.64 131.85 
 L 143.36 131.85 
 z
 " clip-path="url(#p2c8462ad2c)"/>
    </g>
+   <g id="patch_4">
+    <path d="M 140 173.45 
+L 143.36 181.45 
+L 136.64 181.45 
+z
+" clip-path="url(#p2c8462ad2c)"/>
+   </g>
    <g id="patch_5">
+    <path d="M 334.4 68.65 
+L 326.4 72.01 
+L 326.4 65.29 
+z
+" clip-path="url(#p2c8462ad2c)"/>
+   </g>
+   <g id="patch_6">
     <path d="M 49.6 156.65 
 L 57.6 153.29 
 L 57.6 160.01 
 z
 " clip-path="url(#p2c8462ad2c)"/>
    </g>
-   <g id="patch_6">
+   <g id="patch_7">
     <path d="M 230.4 156.65 
 L 222.4 160.01 
 L 222.4 153.29 
-z
-" clip-path="url(#p2c8462ad2c)"/>
-   </g>
-   <g id="patch_7">
-    <path d="M 140 173.45 
-L 143.36 181.45 
-L 136.64 181.45 
 z
 " clip-path="url(#p2c8462ad2c)"/>
    </g>
