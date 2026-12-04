@@ -1,0 +1,6 @@
+{
+  "_comment": "Symbolic parameters that PNML cannot store. k - increase of the mean time to failure of the main channel, s (task B10).",
+  "transitions": {
+    "Break timeout": { "d": "unif(200 + k, 35)" }
+  }
+}
