@@ -38,10 +38,53 @@
 
 ## Схеми моделі
 
-### Початкова мережа Петрі
+Вихідні файли лежать у `schema/src`: моделі PNML з PetriObjModel, експорт із редактора, `params.json`. Зображення в мінімалістичній нотації лежать у `schema/out`, їх генерують скрипти з `utils/`.
 
-![Початкова мережа Петрі](schema/cw-petri.png)
+Позначення:
+- переходи зображено чорними прямокутниками, маркери — точками;
+- `d` — часова затримка: `unif(d, s)` — рівномірний розподіл на інтервалі (d − s, d + s);
+- `p` — пріоритет, `r` — ймовірність запуску; їх вказано, лише якщо вони відрізняються від типових або переходи конфліктують;
+- пунктиром позначено інформаційну дугу;
+- `k` — приріст середнього часу напрацювання основного каналу на відмову.
 
-### Петрі-об'єктна мережа
+### Стохастична мережа Петрі
 
-![Петрі-об'єктна мережа](schema/cw-petri-object.png)
+![Стохастична мережа Петрі](schema/out/cw-petri-min.png)
+
+### Петрі-об'єктна модель
+
+Петрі-об'єкти. Позиції для ототожнення з іншими об'єктами затемнено.
+
+![Generator](schema/out/cw-petri-object-v2/type-generator.png)
+
+Основний і резервний канали — два екземпляри одного Петрі-об'єкта `Channel`. У резервного каналу позиція `Transfer` ні з чим не ототожнена, тому перехід `To storage` у нього ніколи не спрацьовує.
+
+![Channel](schema/out/cw-petri-object-v2/type-channel.png)
+
+![Breaks&Repair](schema/out/cw-petri-object-v2/type-breaks-repair.png)
+
+Зв'язки між Петрі-об'єктами:
+
+![Зв'язки між Петрі-об'єктами](schema/out/cw-petri-object-v2/links.png)
+
+Модель:
+
+![Петрі-об'єктна модель](schema/out/cw-petri-object-v2/chain.png)
+
+<details>
+<summary>Схеми з редактора PetriObjModel</summary>
+
+![Мережа Петрі в редакторі](schema/src/cw-petri.png)
+
+![Петрі-об'єктна мережа в редакторі](schema/src/cw-petri-object.png)
+
+</details>
+
+### Генерація зображень
+
+Потрібен Python із `matplotlib`:
+
+```
+python utils/pnml_render.py schema/src/cw-petri.pnml schema/out/cw-petri-min
+python utils/pnml_object_render.py schema/src/cw-petri-object-v2.pnml schema/out/cw-petri-object-v2
+```

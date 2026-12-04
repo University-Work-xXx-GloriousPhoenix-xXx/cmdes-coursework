@@ -105,7 +105,7 @@
           <text>Main output</text>
         </name>
         <graphics>
-          <position x="-440" y="-177"/>
+          <position x="-476" y="-177"/>
         </graphics>
       </place>
       <place id="p-p3-f7301024">
@@ -132,7 +132,7 @@
           <text>1</text>
         </initialMarking>
         <graphics>
-          <position x="-290" y="-281"/>
+          <position x="-289" y="-286"/>
         </graphics>
       </place>
       <place id="p-p2-ca318f6e">
@@ -144,6 +144,14 @@
         </initialMarking>
         <graphics>
           <position x="-448" y="316"/>
+        </graphics>
+      </place>
+      <place id="p-p1-823983c5">
+        <name>
+          <text>Interrupted</text>
+        </name>
+        <graphics>
+          <position x="-370" y="-34"/>
         </graphics>
       </place>
       <transition id="t-t1-972cee87">
@@ -168,10 +176,11 @@
           <timeDelay>7.0</timeDelay>
           <delayMeanValue>7.0</delayMeanValue>
           <standardDeviation>3.0</standardDeviation>
+          <priority>1</priority>
           <distribution>unif</distribution>
         </toolspecific>
         <graphics>
-          <position x="-447" y="193"/>
+          <position x="-444" y="193"/>
         </graphics>
       </transition>
       <transition id="t-t1-6e3e5a88">
@@ -238,10 +247,11 @@
           <timeDelay>7.0</timeDelay>
           <delayMeanValue>7.0</delayMeanValue>
           <standardDeviation>3.0</standardDeviation>
+          <priority>1</priority>
           <distribution>unif</distribution>
         </toolspecific>
         <graphics>
-          <position x="-291" y="-178"/>
+          <position x="-288" y="-178"/>
         </graphics>
       </transition>
       <transition id="t-t3-c6e51b95">
@@ -260,7 +270,7 @@
           <priority>1</priority>
         </toolspecific>
         <graphics>
-          <position x="-437" y="-44"/>
+          <position x="-478" y="25"/>
         </graphics>
       </transition>
       <arc id="arc-cd2f45ef" source="p-p1-f508d6a8" target="t-t1-972cee87">
@@ -372,11 +382,6 @@
           <text>1</text>
         </inscription>
       </arc>
-      <arc id="arc-367dd788" source="t-t5-385ba62e" target="p-p2-99fc5b8d">
-        <inscription>
-          <text>1</text>
-        </inscription>
-      </arc>
       <arc id="arc-926bf4c1" source="t-t1-6e3e5a88" target="p-p1-308f4a75">
         <inscription>
           <text>1</text>
@@ -438,6 +443,16 @@
         </inscription>
       </arc>
       <arc id="arc-5849053e" source="t-t1-9fa6eee8" target="p-p1-228a838c">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-2735afcf" source="t-t5-385ba62e" target="p-p1-823983c5">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-73f4fb9f" source="t-t5-385ba62e" target="p-p2-99fc5b8d">
         <inscription>
           <text>1</text>
         </inscription>
