@@ -55,21 +55,25 @@
 
 Петрі-об'єкти. Позиції для ототожнення з іншими об'єктами затемнено.
 
-![Generator](schema/out/cw-petri-object-v2/type-generator.png)
+![Generator](schema/out/cw-petri-object/type-generator.png)
 
-Основний і резервний канали — два екземпляри одного Петрі-об'єкта `Channel`. У резервного каналу позиція `Transfer` ні з чим не ототожнена, тому перехід `To storage` у нього ніколи не спрацьовує.
+Основний і резервний канали — два екземпляри одного Петрі-об'єкта `Channel`.
 
-![Channel](schema/out/cw-petri-object-v2/type-channel.png)
+![Channel](schema/out/cw-petri-object/type-channel.png)
 
-![Breaks&Repair](schema/out/cw-petri-object-v2/type-breaks-repair.png)
+Переривання є лише в основного каналу, тому його винесено в окремий об'єкт `Interruption`. Він забирає повідомлення з виходу основного каналу. Якщо передача завершується, коли канал уже зламався (маркер у `Transfer`), повідомлення повертається в накопичувач і рахується як перерване. Інакше воно вважається переданим.
+
+![Interruption](schema/out/cw-petri-object/type-interruption.png)
+
+![Breaks&Repair](schema/out/cw-petri-object/type-breaks-repair.png)
 
 Зв'язки між Петрі-об'єктами:
 
-![Зв'язки між Петрі-об'єктами](schema/out/cw-petri-object-v2/links.png)
+![Зв'язки між Петрі-об'єктами](schema/out/cw-petri-object/links.png)
 
 Модель:
 
-![Петрі-об'єктна модель](schema/out/cw-petri-object-v2/chain.png)
+![Петрі-об'єктна модель](schema/out/cw-petri-object/chain.png)
 
 <details>
 <summary>Схеми з редактора PetriObjModel</summary>
@@ -86,5 +90,5 @@
 
 ```
 python utils/pnml_render.py schema/src/cw-petri.pnml schema/out/cw-petri-min
-python utils/pnml_object_render.py schema/src/cw-petri-object-v2.pnml schema/out/cw-petri-object-v2
+python utils/pnml_object_render.py schema/src/cw-petri-object.pnml schema/out/cw-petri-object
 ```

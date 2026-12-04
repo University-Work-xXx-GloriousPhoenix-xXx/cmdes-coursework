@@ -15,7 +15,7 @@ by the words the instance names share ("Main channel", "Extra channel" ->
 
 Symbolic delays (e.g. depending on k) come from params.json next to the PNML.
 
-Usage: python utils/pnml_object_render.py schema/src/cw-petri-object-v2.pnml schema/out/cw-petri-object-v2 [params.json]
+Usage: python utils/pnml_object_render.py schema/src/cw-petri-object.pnml schema/out/cw-petri-object [params.json]
 """
 import math
 import os
@@ -283,7 +283,7 @@ def render_links(objects, links, out, compact=False):
         heights = []
         for i in col:
             if compact:
-                heights.append(34)
+                heights.append(46)
             else:
                 heights.append(HEAD_H + ROW_H * len(port_names[i]) + CARD_PAD)
         total = sum(heights) + 40 * (len(col) - 1)
@@ -323,6 +323,11 @@ def render_links(objects, links, out, compact=False):
     for (ia, pa), (ib, pb) in links:
         na, nb = objects[ia]["places"][pa]["name"], objects[ib]["places"][pb]["name"]
         pairs.append(((ia, na), (ib, nb)))
+        if pos[ia][0] == pos[ib][0]:
+            # same column: both ports face the gap on the right (left for the last column)
+            s = "L" if pos[ia][0] == max(p[0] for p in pos.values()) else "R"
+            side[(ia, na)] = side[(ib, nb)] = s
+            continue
         left_to_right = pos[ia][0] < pos[ib][0]
         side[(ia, na)] = "R" if left_to_right else "L"
         side[(ib, nb)] = "L" if left_to_right else "R"
@@ -357,9 +362,60 @@ def render_links(objects, links, out, compact=False):
                     ax.add_patch(Wedge((ex, y), SOCKET_R, a1, a2, color="black", zorder=6))
 
     # orthogonal connectors: every trunk (one source port, or one object pair
-    # in the compact chain) gets its own vertical lane in the gap between columns
+    # in the compact chain) gets its own vertical lane in the gap between columns.
+    # A link that skips columns runs horizontally past them at a height free of
+    # cards (its own, a corridor between cards, or above/below the column).
+    col_of = {i: c for c, col in enumerate(cols) for i in col}
+    col_x = [(pos[col[0]][0], pos[col[0]][0] + pos[col[0]][2]) for col in cols]
+    used_y = []
+
+    def free_height(ca, cb, ya, yb):
+        blocks = [(pos[i][1] - 10, pos[i][1] + pos[i][3] + 10)
+                  for c in range(ca + 1, cb) for i in cols[c]]
+        top = min(b[0] for b in blocks) - 8
+        bottom = max(b[1] for b in blocks) + 8
+        cands = [ya, yb, top, bottom]
+        for c in range(ca + 1, cb):
+            ys = sorted((pos[i][1], pos[i][1] + pos[i][3]) for i in cols[c])
+            cands += [(u[1] + v[0]) / 2 for u, v in zip(ys, ys[1:])]
+        ok = lambda y: all(not (lo < y < hi) for lo, hi in blocks)
+        best = min((y for y in cands if ok(y)), key=lambda y: ((y != ya) + (y != yb), abs(y - ya) + abs(y - yb), y))
+        step = -8 if best <= top else 8
+        while any(abs(best - u) < 6 for u in used_y) and best not in (ya, yb):
+            best += step
+        used_y.append(best)
+        return best
+
+    # compact chain: every object pair gets its own point on the card edge,
+    # spread along the side in the order of the partner cards, so lines never merge
+    attach = {}
+    if compact:
+        centre = lambda i: pos[i][1] + pos[i][3] / 2
+        ends = {}
+        done = set()
+        for (ia, _), (ib, _) in pairs:
+            if pos[ia][0] > pos[ib][0]:
+                ia, ib = ib, ia
+            if (ia, ib) in done:
+                continue
+            done.add((ia, ib))
+            if pos[ia][0] == pos[ib][0]:
+                sd = "L" if pos[ia][0] == max(p[0] for p in pos.values()) else "R"
+                sa = sb = sd
+            else:
+                sa, sb = "R", "L"
+            for me, other, sd in ((ia, ib, sa), (ib, ia, sb)):
+                loop = pos[me][0] == pos[other][0]
+                tie = (1 if centre(other) > centre(me) else -1) if loop else 0
+                ends.setdefault((me, sd), []).append(((centre(other), tie), (ia, ib)))
+        for (me, sd), items in ends.items():
+            items.sort()
+            for k, (_, pair) in enumerate(items):
+                attach[(me, pair)] = pos[me][1] + pos[me][3] * (k + 1) / (len(items) + 1)
+
     conns = []
     seen = set()
+    loops = {}  # same-column loops take the lane nearest to their column
     for (ia, na), (ib, nb) in pairs:
         if pos[ia][0] > pos[ib][0]:
             (ia, na), (ib, nb) = (ib, nb), (ia, na)
@@ -367,34 +423,60 @@ def render_links(objects, links, out, compact=False):
             if (ia, ib) in seen:
                 continue
             seen.add((ia, ib))
-            ya = pos[ia][1] + pos[ia][3] / 2
-            yb = pos[ib][1] + pos[ib][3] / 2
+            ya = attach[(ia, (ia, ib))]
+            yb = attach[(ib, (ia, ib))]
             trunk = (ia, ib)
         else:
             ya, yb = port_y(ia, na), port_y(ib, nb)
             trunk = (ia, na)
-        gap = (pos[ia][0] + pos[ia][2], pos[ib][0])
-        conns.append(dict(gap=gap, trunk=trunk, ya=ya, yb=yb))
-    # lane order that avoids crossings: links going down take the left lanes,
-    # the lower the start the further left; links going up the reverse
+        ca, cb = col_of[ia], col_of[ib]
+        segs = []  # (gap index, trunk, y from, y to)
+        if ca == cb:
+            # same column: a C-shaped detour through the neighbouring gap
+            right = ca + 1 < len(cols)
+            edge = pos[ia][0] + pos[ia][2] if right else pos[ia][0]
+            segs.append((ca if right else ca - 1, trunk, ya, yb))
+            loops[(segs[0][0], trunk)] = right
+            conns.append(dict(xa=edge, xb=edge, ya=ya, yb=yb, segs=segs))
+            continue
+        if cb == ca + 1:
+            segs.append((ca, trunk, ya, yb))
+            yh = None
+        else:
+            yh = free_height(ca, cb, ya, yb)
+            if yh != ya:
+                segs.append((ca, trunk, ya, yh))
+            if yh != yb:
+                segs.append((cb - 1, ("in", ib, nb, ia), yh, yb))
+        conns.append(dict(xa=pos[ia][0] + pos[ia][2], xb=pos[ib][0], ya=ya, yb=yb, segs=segs))
+    # lane order that avoids crossings: segments going down take the left lanes,
+    # the lower the start the further left; segments going up the reverse
     lanes = {}
-    for gap in {c["gap"] for c in conns}:
+    for gap in {sg[0] for c in conns for sg in c["segs"]}:
         info = {}
         for c in conns:
-            if c["gap"] == gap:
-                info.setdefault(c["trunk"], [c["ya"], []])[1].append(c["yb"])
-        def lane_key(item):
+            for g, trunk, y0, y1 in c["segs"]:
+                if g == gap:
+                    info.setdefault(trunk, [y0, []])[1].append(y1)
+        def lane_key(item, gap=gap):
             ya, ybs = item[1]
+            if (gap, item[0]) in loops:
+                return (-1 if loops[(gap, item[0])] else 2, ya)
             down = sum(ybs) / len(ybs) >= ya
             return (0, -ya) if down else (1, ya)
         trunks = sorted(info.items(), key=lane_key)
+        xa, xb = col_x[gap][1], col_x[gap + 1][0]
         for k, (trunk, _) in enumerate(trunks):
-            lanes[(gap, trunk)] = (k, len(trunks))
+            lanes[(gap, trunk)] = xa + (xb - xa) * (k + 1) / (len(trunks) + 1)
     for c in conns:
-        (xa, xb), (k, n) = c["gap"], lanes[(c["gap"], c["trunk"])]
-        mx = xa + (xb - xa) * (k + 1) / (n + 1)
-        ax.plot([xa, mx, mx, xb], [c["ya"], c["ya"], c["yb"], c["yb"]], color="black",
-                lw=1.1, solid_joinstyle="miter", zorder=2)
+        xs, ys = [c["xa"]], [c["ya"]]
+        for g, trunk, y0, y1 in c["segs"]:
+            mx = lanes[(g, trunk)]
+            xs += [mx, mx]
+            ys += [y0, y1]
+        xs.append(c["xb"])
+        ys.append(c["yb"])
+        ax.plot(xs, ys, color="black", lw=1.1, solid_joinstyle="miter", zorder=2)
     pr.save(fig, out)
 
 
