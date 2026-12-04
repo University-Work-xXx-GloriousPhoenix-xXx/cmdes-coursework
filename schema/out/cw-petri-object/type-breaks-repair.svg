@@ -1279,6 +1279,90 @@ z
     </g>
    </g>
    <g id="text_11">
+    <!-- p=0 -->
+    <g style="fill: #333333" transform="translate(106.13875 201.386875) scale(0.08 -0.08)">
+     <defs>
+      <path id="DejaVuSans-Oblique-53" d="M 3175 2156 
+Q 3175 2616 2975 2859 
+Q 2775 3103 2400 3103 
+Q 2144 3103 1911 2972 
+Q 1678 2841 1497 2591 
+Q 1319 2344 1212 1994 
+Q 1106 1644 1106 1300 
+Q 1106 863 1306 627 
+Q 1506 391 1875 391 
+Q 2147 391 2380 519 
+Q 2613 647 2778 891 
+Q 2956 1147 3065 1494 
+Q 3175 1841 3175 2156 
+z
+M 1394 2969 
+Q 1625 3272 1939 3428 
+Q 2253 3584 2638 3584 
+Q 3175 3584 3472 3232 
+Q 3769 2881 3769 2247 
+Q 3769 1728 3584 1258 
+Q 3400 788 3053 416 
+Q 2822 169 2531 39 
+Q 2241 -91 1919 -91 
+Q 1547 -91 1294 64 
+Q 1041 219 916 525 
+L 556 -1331 
+L -19 -1331 
+L 922 3500 
+L 1497 3500 
+L 1394 2969 
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-Oblique-20" d="M 678 2906 
+L 4684 2906 
+L 4684 2381 
+L 678 2381 
+L 678 2906 
+z
+M 678 1631 
+L 4684 1631 
+L 4684 1100 
+L 678 1100 
+L 678 1631 
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-Oblique-13" d="M 2444 4750 
+Q 3078 4750 3414 4328 
+Q 3750 3906 3750 3116 
+Q 3750 2516 3592 1923 
+Q 3434 1331 3150 863 
+Q 2859 394 2467 151 
+Q 2075 -91 1600 -91 
+Q 988 -91 653 334 
+Q 319 759 319 1544 
+Q 319 2138 480 2733 
+Q 641 3328 928 3794 
+Q 1216 4263 1602 4506 
+Q 1988 4750 2444 4750 
+z
+M 2406 4250 
+Q 2169 4250 1955 4123 
+Q 1741 3997 1569 3750 
+Q 1281 3338 1111 2720 
+Q 941 2103 941 1453 
+Q 941 938 1123 673 
+Q 1306 409 1663 409 
+Q 1913 409 2125 536 
+Q 2338 663 2509 909 
+Q 2794 1319 2961 1936 
+Q 3128 2553 3128 3206 
+Q 3128 3722 2945 3986 
+Q 2763 4250 2406 4250 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#DejaVuSans-Oblique-53"/>
+     <use xlink:href="#DejaVuSans-Oblique-20" transform="translate(63.484375 0)"/>
+     <use xlink:href="#DejaVuSans-Oblique-13" transform="translate(147.28125 0)"/>
+    </g>
+   </g>
+   <g id="text_12">
     <!-- Deactivate main -->
     <g transform="translate(517.129102 45.008008) scale(0.085 -0.085)">
      <defs>
@@ -1319,7 +1403,15 @@ z
      <use xlink:href="#DejaVuSans-51" transform="translate(761.234375 0)"/>
     </g>
    </g>
-   <g id="text_12">
+   <g id="text_13">
+    <!-- p=0 -->
+    <g style="fill: #333333" transform="translate(560.175 70.786875) scale(0.08 -0.08)">
+     <use xlink:href="#DejaVuSans-Oblique-53"/>
+     <use xlink:href="#DejaVuSans-Oblique-20" transform="translate(63.484375 0)"/>
+     <use xlink:href="#DejaVuSans-Oblique-13" transform="translate(147.28125 0)"/>
+    </g>
+   </g>
+   <g id="text_14">
     <!-- Repair timeout -->
     <g transform="translate(314.254609 87.408008) scale(0.085 -0.085)">
      <defs>
@@ -1362,7 +1454,7 @@ z
      <use xlink:href="#DejaVuSans-57" transform="translate(702.453125 0)"/>
     </g>
    </g>
-   <g id="text_13">
+   <g id="text_15">
     <!-- d = unif(70, 7) -->
     <g style="fill: #333333" transform="translate(353.775 113.561875) scale(0.08 -0.08)">
      <defs>
@@ -1399,19 +1491,6 @@ Q 891 1666 891 1350
 z
 " transform="scale(0.015625)"/>
       <path id="DejaVuSans-Oblique-3" transform="scale(0.015625)"/>
-      <path id="DejaVuSans-Oblique-20" d="M 678 2906 
-L 4684 2906 
-L 4684 2381 
-L 678 2381 
-L 678 2906 
-z
-M 678 1631 
-L 4684 1631 
-L 4684 1100 
-L 678 1100 
-L 678 1631 
-z
-" transform="scale(0.015625)"/>
       <path id="DejaVuSans-Oblique-58" d="M 428 1388 
 L 838 3500 
 L 1416 3500 
@@ -1515,35 +1594,6 @@ L 716 4134
 L 819 4666 
 z
 " transform="scale(0.015625)"/>
-      <path id="DejaVuSans-Oblique-13" d="M 2444 4750 
-Q 3078 4750 3414 4328 
-Q 3750 3906 3750 3116 
-Q 3750 2516 3592 1923 
-Q 3434 1331 3150 863 
-Q 2859 394 2467 151 
-Q 2075 -91 1600 -91 
-Q 988 -91 653 334 
-Q 319 759 319 1544 
-Q 319 2138 480 2733 
-Q 641 3328 928 3794 
-Q 1216 4263 1602 4506 
-Q 1988 4750 2444 4750 
-z
-M 2406 4250 
-Q 2169 4250 1955 4123 
-Q 1741 3997 1569 3750 
-Q 1281 3338 1111 2720 
-Q 941 2103 941 1453 
-Q 941 938 1123 673 
-Q 1306 409 1663 409 
-Q 1913 409 2125 536 
-Q 2338 663 2509 909 
-Q 2794 1319 2961 1936 
-Q 3128 2553 3128 3206 
-Q 3128 3722 2945 3986 
-Q 2763 4250 2406 4250 
-z
-" transform="scale(0.015625)"/>
       <path id="DejaVuSans-Oblique-f" d="M 575 794 
 L 1234 794 
 L 1131 256 
@@ -1584,7 +1634,7 @@ z
      <use xlink:href="#DejaVuSans-Oblique-c" transform="translate(694.03125 0)"/>
     </g>
    </g>
-   <g id="text_14">
+   <g id="text_16">
     <!-- Break timeout -->
     <g transform="translate(316.412617 302.308672) scale(0.085 -0.085)">
      <use xlink:href="#DejaVuSans-25"/>
@@ -1602,7 +1652,7 @@ z
      <use xlink:href="#DejaVuSans-57" transform="translate(670.5 0)"/>
     </g>
    </g>
-   <g id="text_15">
+   <g id="text_17">
     <!-- d = unif(200 + k, 35) -->
     <g style="fill: #333333" transform="translate(303.9525 316.011875) scale(0.08 -0.08)">
      <defs>
@@ -1742,7 +1792,7 @@ z
      <use xlink:href="#DejaVuSans-Oblique-c" transform="translate(1026.546875 0)"/>
     </g>
    </g>
-   <g id="text_16">
+   <g id="text_18">
     <!-- Activate extra -->
     <g transform="translate(317.532695 340.208008) scale(0.085 -0.085)">
      <defs>
@@ -1779,7 +1829,7 @@ z
      <use xlink:href="#DejaVuSans-44" transform="translate(640.890625 0)"/>
     </g>
    </g>
-   <g id="text_17">
+   <g id="text_19">
     <!-- d = 2 -->
     <g style="fill: #333333" transform="translate(336.39625 392.6325) scale(0.08 -0.08)">
      <use xlink:href="#DejaVuSans-Oblique-47"/>

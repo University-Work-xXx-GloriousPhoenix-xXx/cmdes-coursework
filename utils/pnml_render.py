@@ -3,8 +3,9 @@
 Places: empty circles, tokens as black dots. Transitions: thin filled bars
 (turned horizontal when a place is linked to them by a vertical two-way arc).
 Delays use the course notation: d, exp(d), unif(d, s), norm(d, s), ...
-Priority p and probability r are shown only when non-default or in a real
-conflict (several transitions consuming from one place) where they differ.
+Priority p is shown when non-default or when transitions linked through one
+place (taking from it or reading it by an information arc) have different
+priorities. Probability r is shown when non-default or in a real conflict.
 
 Usage: python utils/pnml_render.py schema/src/cw-petri.pnml schema/out/cw-petri-min [params.json]
 (writes <output_basename>.svg and <output_basename>.png; symbolic delays such as
@@ -54,6 +55,7 @@ INFO_OFF = {
     "Repair timeout": (10, 0, "left", "center"),
     "Break timeout": (0, 41, "center", "top"),
     "To storage": (0, 41, "center", "top"),
+    "Deactivate main": (10, 0, "left", "center"),
 }
 
 
@@ -133,22 +135,31 @@ def prepare(places, trans, arcs):
     for t in trans.values():
         t["w"], t["h"] = (BAR_L, BAR_T) if t["horiz"] else (BAR_T, BAR_L)
     # which priorities / probabilities are worth printing
-    consumers = {}
-    for a in arcs:
-        if a["s"] in places and not a["info"]:
-            consumers.setdefault(a["s"], []).append(trans[a["t"]])
     for t in trans.values():
-        t["show_p"] = t["prio"] != 0
+        t["show_p"] = t["prio"] != 0 or t.get("force_p", False)
         t["show_r"] = t["prob"] != 1.0
-    for group in consumers.values():
-        if len(group) < 2:
-            continue
-        if len({t["prio"] for t in group}) > 1:
+    for users in place_users(places, arcs).values():
+        group = [trans[k] for k in users]
+        if len(group) > 1 and len({t["prio"] for t in group}) > 1:
             for t in group:
                 t["show_p"] = True
-        if any(t["prob"] != 1.0 for t in group):
-            for t in group:
+        takers = [trans[k] for k, takes in users.items() if takes]
+        if len(takers) > 1 and any(t["prob"] != 1.0 for t in takers):
+            for t in takers:
                 t["show_r"] = True
+
+
+def place_users(places, arcs):
+    """Place id -> {transition id: takes tokens (False: reads by an information arc)}.
+
+    Readers matter for priorities: firing order still counts when one transition
+    reads a place another one empties."""
+    users = {}
+    for a in arcs:
+        if a["s"] in places:
+            u = users.setdefault(a["s"], {})
+            u[a["t"]] = u.get(a["t"], False) or not a["info"]
+    return users
 
 
 def rect_exit(t, cx, cy, ux, uy):

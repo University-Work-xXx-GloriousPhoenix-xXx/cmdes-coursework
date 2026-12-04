@@ -481,6 +481,31 @@ def render_links(objects, links, out, compact=False):
 
 
 # ------------------------------------------------------------------ main
+def shared_priorities(objects, links):
+    """Mark force_p on transitions of different objects linked through a fused place
+    (taking from it or reading it) when their priorities differ: each type net shows
+    only its own side, so pr.prepare cannot see such a pair."""
+    parent = {}
+
+    def find(k):
+        parent.setdefault(k, k)
+        while parent[k] != k:
+            parent[k] = parent[parent[k]]
+            k = parent[k]
+        return k
+
+    for a, b in links:
+        parent[find(a)] = find(b)
+    users = {}
+    for i, o in enumerate(objects):
+        for pid, u in pr.place_users(o["places"], o["arcs"]).items():
+            users.setdefault(find((i, pid)), []).extend(o["trans"][tid] for tid in u)
+    for group in users.values():
+        if len({id(t) for t in group}) > 1 and len({t["prio"] for t in group}) > 1:
+            for t in group:
+                t["force_p"] = True
+
+
 def main(src, out_dir, params_path=None):
     objects, links = parse(src)
     params = pr.load_params(src, params_path)
@@ -496,9 +521,13 @@ def main(src, out_dir, params_path=None):
             o = objects[i]
             o["all_ports_by_name"] = names
             o["all_ports"] = {pid for pid, p in o["places"].items() if p["name"] in names}
+    shared_priorities(objects, links)
     os.makedirs(out_dir, exist_ok=True)
     for t in types:
         first = objects[t["members"][0]]
+        forced = {n["name"] for i in t["members"] for n in objects[i]["trans"].values() if n.get("force_p")}
+        for n in first["trans"].values():
+            n["force_p"] = n["name"] in forced
         slug = "".join(ch if ch.isalnum() else "-" for ch in t["name"]).strip("-").lower()
         render_type(first, t["name"], [objects[i]["name"] for i in t["members"]],
                     os.path.join(out_dir, "type-" + slug))
