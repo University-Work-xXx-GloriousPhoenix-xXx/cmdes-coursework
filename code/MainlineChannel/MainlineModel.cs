@@ -5,7 +5,6 @@ namespace MainlineChannel;
 public sealed class MainlineModel
 {
     private readonly Parameters _p;
-    private readonly Model _model;
     private readonly Place _storage;
     private readonly Place _mainActive;
     private readonly Transition _processMain, _toProcessed, _toStorage, _processExtra;
@@ -13,6 +12,7 @@ public sealed class MainlineModel
     private readonly LinkedList<double> _queue = new();
     private double _mainMessage, _mainOutput, _extraMessage;
 
+    public Model Model { get; init; }
     public SampleStatistics TransferTime { get; } = new();
 
     public MainlineModel(Parameters p, int seed)
@@ -20,22 +20,18 @@ public sealed class MainlineModel
         _p = p;
         var random = new Random(seed);
 
-        _storage = new Place("Storage");
-        _mainActive = new Place("Main active", 1);
-        var transferActive = new Place("Transfer active");
-        var extraActive = new Place("Extra active");
+        var generator = Generator(random, out _storage);
+        var breaks = BreaksRepair(random, out _mainActive, out var extraActive, out var transferActive);
+        var main = Channel("Main channel", "Main", random, _storage, _mainActive, out var mainOutput);
+        var extra = Channel("Extra channel", "Extra", random, _storage, extraActive, out _);
+        var interruption = Interruption(mainOutput, _storage, transferActive);
 
-        var generator = Generator(random, _storage);
-        var main = Channel("Main channel", "main", random, _storage, _mainActive, transferActive);
-        var extra = Channel("Extra channel", "extra", random, _storage, extraActive, interrupt: null);
-        var breaks = BreaksRepair(random, _mainActive, transferActive, extraActive);
+        Model = new Model([generator, main, extra, interruption, breaks], random);
 
-        _model = new Model([generator, main, extra, breaks], random);
-
-        _processMain = main["Process main"];
-        _toProcessed = main["To processed"];
-        _toStorage = main["To storage"];
-        _processExtra = extra["Process extra"];
+        _processMain = main["Process"];
+        _toProcessed = interruption["To processed"];
+        _toStorage = interruption["To storage"];
+        _processExtra = extra["Process"];
 
         generator["Receive"].OnExit += t => _queue.AddLast(t);
         _processMain.OnEnter += _ => _mainMessage = Dequeue();
@@ -44,14 +40,12 @@ public sealed class MainlineModel
         _toProcessed.OnExit += t => TransferTime.Add(t - _mainOutput);
         _processExtra.OnEnter += _ => _extraMessage = Dequeue();
         _processExtra.OnExit += t => TransferTime.Add(t - _extraMessage);
-        _model.StatisticsReset += TransferTime.Reset;
+        Model.StatisticsReset += TransferTime.Reset;
     }
-
-    public Model Model => _model;
 
     public Results Run(double endTime, double warmup = 0)
     {
-        _model.Run(endTime, warmup);
+        Model.Run(endTime, warmup);
         if (_queue.Count != _storage.Marks)
             throw new InvalidOperationException("Черга повідомлень не відповідає маркуванню Storage.");
 
@@ -84,43 +78,46 @@ public sealed class MainlineModel
         return t;
     }
 
-    private PetriObject Generator(Random random, Place storage)
+    private PetriObject Generator(Random random, out Place storage)
     {
         var o = new PetriObject("Generator");
         var ready = new Place("Ready", 1);
+        storage = new Place("Storage");
         o.Add(new Transition("Receive", Dist.Unif(random, _p.ArrivalMean, _p.ArrivalDev)))
             .In(ready).Out(ready).Out(storage);
         return o;
     }
 
     private PetriObject Channel(string name, string label, Random random,
-        Place storage, Place active, Place? interrupt)
+        Place storage, Place active, out Place output)
     {
         var o = new PetriObject(name);
-        var free = new Place($"{Capitalize(label)} free", 1);
-        var processed = new Place($"Processed {label}");
-
-        var process = o.Add(new Transition($"Process {label}", Dist.Unif(random, _p.TransmitMean, _p.TransmitDev)))
-            .In(storage).In(free).Info(active).Out(free);
-
-        if (interrupt is null)
-        {
-            process.Out(processed);
-            return o;
-        }
-
-        var output = new Place($"{Capitalize(label)} output");
-        process.Out(output);
-        o.Add(new Transition("To processed", Dist.Const(0)))
-            .In(output).Out(processed);
-        o.Add(new Transition("To storage", Dist.Const(0), priority: 1))
-            .In(output).Info(interrupt).Out(storage);
+        var free = new Place($"{label} free", 1);
+        output = new Place($"{label} output");
+        o.Add(new Transition("Process", Dist.Unif(random, _p.TransmitMean, _p.TransmitDev), priority: 1))
+            .In(storage).In(free).Info(active).Out(free).Out(output);
         return o;
     }
 
-    private PetriObject BreaksRepair(Random random, Place mainActive, Place transferActive, Place extraActive)
+    private static PetriObject Interruption(Place mainOutput, Place storage, Place transferActive)
+    {
+        var o = new PetriObject("Interruption");
+        var processed = new Place("Processed");
+        var interrupted = new Place("Interrupted");
+        o.Add(new Transition("To processed", Dist.Const(0)))
+            .In(mainOutput).Out(processed);
+        o.Add(new Transition("To storage", Dist.Const(0), priority: 1))
+            .In(mainOutput).Info(transferActive).Out(storage).Out(interrupted);
+        return o;
+    }
+
+    private PetriObject BreaksRepair(Random random,
+        out Place mainActive, out Place extraActive, out Place transferActive)
     {
         var o = new PetriObject("Breaks&Repair");
+        mainActive = new Place("Main active", 1);
+        extraActive = new Place("Extra active");
+        transferActive = new Place("Transfer active");
         var repaired = new Place("Repaired", 1);
         var broken = new Place("Broken");
         var toDeactivate = new Place("To deactivate");
@@ -139,6 +136,4 @@ public sealed class MainlineModel
             .In(toReactivate).In(extraActive).In(transferActive).Out(mainActive);
         return o;
     }
-
-    private static string Capitalize(string s) => char.ToUpper(s[0]) + s[1..];
 }
