@@ -1,0 +1,137 @@
+% UML-діаграма класів програми (розділ 3). Шрифт діаграми -- не менше 6 пт (п. 4.5).
+\def\umldrawcolor{black}\def\umlfillcolor{white}\def\umltextcolor{black}%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  font=\fontsize{9}{10.5}\selectfont,
+  every node/.append style={inner sep=2pt},
+  comp/.style={draw, {Diamond[fill=black, length=9pt, width=6pt]}-{Straight Barb[length=5pt]}},
+  aggr/.style={draw, {Diamond[open, fill=white, length=9pt, width=6pt]}-{Straight Barb[length=5pt]}},
+  assoc/.style={draw, -{Straight Barb[length=5pt]}},
+  dep/.style={draw, dashed, -{Straight Barb[length=5pt]}},
+  lbl/.style={font=\fontsize{8}{9}\selectfont, fill=white, inner sep=1pt},
+]
+
+\begin{class}[text width=5.6cm]{Program}{0,0}
+\operation{+ Main(args : string[])}
+\operation{- Arg(name, fallback) : double}
+\end{class}
+
+\begin{class}[text width=5.9cm]{Parameters}{6.6,0}
+\attribute{+ ArrivalMean, ArrivalDev : double}
+\attribute{+ TransmitMean, TransmitDev : double}
+\attribute{+ FailureMean, FailureDev : double}
+\attribute{+ RepairMean, RepairDev : double}
+\attribute{+ BackupStartup : double}
+\attribute{+ ProfitMain, ProfitBackup : double}
+\attribute{+ PenaltyPerSecond : double}
+\attribute{+ K : double}
+\end{class}
+
+\begin{class}[text width=4.9cm]{Results}{13.0,0}
+\attribute{+ Period : double}
+\attribute{+ TransmittedMain : int}
+\attribute{+ TransmittedExtra : int}
+\attribute{+ Interrupted : int}
+\attribute{+ UtilizationMain : double}
+\attribute{+ UtilizationExtra : double}
+\attribute{+ MainAvailability : double}
+\attribute{+ MeanQueue : double}
+\attribute{+ MaxQueue : int}
+\attribute{+ Profit : double}
+\attribute{+ TransferTimeMean, \ldots : double}
+\operation{+ Transmitted : int}
+\operation{+ ProfitRate : double}
+\operation{+ InterruptRate : double}
+\operation{+ InterruptShare : double}
+\end{class}
+
+\begin{class}[text width=5.6cm]{MainlineModel}{0,-2.8}
+\attribute{- p : Parameters}
+\attribute{- queue : LinkedList<double>}
+\attribute{+ Model : Model}
+\attribute{+ TransferTime : SampleStatistics}
+\operation{+ Run(endTime, warmup) : Results}
+\operation{- Generator(\ldots) : PetriObject}
+\operation{- Channel(\ldots) : PetriObject}
+\operation{- Interruption(\ldots) : PetriObject}
+\operation{- BreaksRepair(\ldots) : PetriObject}
+\end{class}
+
+\begin{class}[text width=4.9cm]{SampleStatistics}{13.0,-9.0}
+\attribute{- count : int}
+\attribute{- squaredDeviations : double}
+\attribute{+ Mean, StdDev : double}
+\attribute{+ Min, Max : double}
+\operation{+ Add(x : double)}
+\operation{+ Reset()}
+\end{class}
+
+\begin{class}[text width=5.6cm]{Model}{0,-9.0}
+\attribute{- objects : PetriObject[]}
+\attribute{- places : Place[]}
+\attribute{- transitions : Transition[]}
+\attribute{- random : Random}
+\attribute{- time : double}
+\attribute{+ Trace : TextWriter}
+\attribute{+ StatisticsReset : event}
+\operation{+ Run(endTime, warmup)}
+\operation{- InputAll()}
+\operation{- Shuffled() : PetriObject[]}
+\operation{- Accumulate(dt)}
+\operation{- ResetStatistics()}
+\end{class}
+
+\begin{class}[text width=5.9cm]{Dist}{6.6,-9.6}
+\operation{+ Const(d) : Func<double>}
+\operation{+ Unif(random, d, s) : Func<double>}
+\end{class}
+
+\begin{class}[text width=5.6cm]{PetriObject}{0,-16.0}
+\attribute{+ Name : string}
+\attribute{\textasciitilde{} Transitions : Transition[]}
+\attribute{\textasciitilde{} Places : Place[]}
+\attribute{\textasciitilde{} NextTime : double}
+\operation{+ this[name] : Transition}
+\operation{+ Add(t : Transition) : Transition}
+\operation{\textasciitilde{} Output(time)}
+\operation{\textasciitilde{} Input(time, random) : bool}
+\end{class}
+
+\begin{class}[text width=5.9cm]{Transition}{6.6,-12.4}
+\attribute{- inputs, informational, outputs : Place[]}
+\attribute{- delay : Func<double>}
+\attribute{- busyTime, period : double}
+\attribute{+ Name : string}
+\attribute{+ Priority : int}
+\attribute{+ NextTime, MeanBusy : double}
+\attribute{+ Exited : int}
+\attribute{+ OnEnter, OnExit : event}
+\operation{+ In(place), Info(place), Out(place) : Transition}
+\operation{- Busy : bool}
+\operation{\textasciitilde{} CanFire : bool}
+\operation{\textasciitilde{} Enter(time), Exit(time)}
+\operation{\textasciitilde{} Accumulate(dt), ResetStatistics()}
+\end{class}
+
+\begin{class}[text width=4.9cm]{Place}{13.0,-14.4}
+\attribute{+ Name : string}
+\attribute{+ Marks : int}
+\attribute{+ Mean : double}
+\attribute{+ Max : int}
+\operation{\textasciitilde{} Add(), Remove()}
+\operation{\textasciitilde{} Accumulate(dt)}
+\operation{\textasciitilde{} ResetStatistics()}
+\end{class}
+
+% зв'язки
+\path[dep] (Program) -- node[lbl, right] {create} (MainlineModel);
+\path[dep] (Program.east) -- (Parameters.west |- Program.east);
+\path[comp] (MainlineModel.north east) ++(0,-0.6) coordinate (mm) (mm) -- (Parameters.west |- mm);
+\path[dep] (MainlineModel.east) ++(0,-0.4) coordinate (mr) (mr) -- node[lbl, above, pos=0.7] {create} (Results.west |- mr);
+\path[comp] (MainlineModel) -- node[lbl, right, pos=0.75] {1} (Model);
+\path[comp] (MainlineModel.south east) -- node[lbl, above, sloped, pos=0.8] {1} (SampleStatistics.north west);
+\path[aggr] (Model) -- node[lbl, right, pos=0.8] {1..*} (PetriObject);
+\path[comp] (PetriObject.east |- Transition.south) ++(0,0.4) coordinate (pt) (pt) -- node[lbl, above, pos=0.7] {1..*} (Transition.west |- pt);
+\path[assoc] (Transition.east |- Place.north) ++(0,-0.5) coordinate (tp) (tp) -- node[lbl, above, pos=0.6] {*} (Place.west |- tp);
+\path[dep] (Transition.north) -- node[lbl, right] {delay} (Dist.south);
+\end{tikzpicture}}

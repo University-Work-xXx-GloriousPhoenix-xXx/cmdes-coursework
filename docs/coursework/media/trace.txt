@@ -1,0 +1,47 @@
+              M: Ready=0, Storage=0, Main free=0, Main active=1, Main output=0, Extra free=1, Extra active=0, Extra output=0, Processed=23, Transfer active=0, Interrupted=0, Repaired=0, To deactivate=0, Broken=0, To activate=0, To reactivate=0
+     226.256  вихід  Main channel.Process
+     226.256  вхід   Interruption.To processed
+              M: Ready=0, Storage=0, Main free=1, Main active=1, Main output=0, Extra free=1, Extra active=0, Extra output=0, Processed=23, Transfer active=0, Interrupted=0, Repaired=0, To deactivate=0, Broken=0, To activate=0, To reactivate=0
+     226.256  вихід  Interruption.To processed
+              M: Ready=0, Storage=0, Main free=1, Main active=1, Main output=0, Extra free=1, Extra active=0, Extra output=0, Processed=24, Transfer active=0, Interrupted=0, Repaired=0, To deactivate=0, Broken=0, To activate=0, To reactivate=0
+     229.236  вихід  Generator.Receive
+     229.236  вхід   Generator.Receive
+     229.236  вхід   Main channel.Process
+              M: Ready=0, Storage=0, Main free=0, Main active=1, Main output=0, Extra free=1, Extra active=0, Extra output=0, Processed=24, Transfer active=0, Interrupted=0, Repaired=0, To deactivate=0, Broken=0, To activate=0, To reactivate=0
+     231.070  вихід  Breaks&Repair.Break timeout
+     231.070  вхід   Breaks&Repair.Deactivate main
+     231.070  вхід   Breaks&Repair.Repair timeout
+              M: Ready=0, Storage=0, Main free=0, Main active=0, Main output=0, Extra free=1, Extra active=0, Extra output=0, Processed=24, Transfer active=1, Interrupted=0, Repaired=0, To deactivate=0, Broken=0, To activate=0, To reactivate=0
+     231.070  вихід  Breaks&Repair.Deactivate main
+     231.070  вхід   Breaks&Repair.Activate extra
+              M: Ready=0, Storage=0, Main free=0, Main active=0, Main output=0, Extra free=1, Extra active=0, Extra output=0, Processed=24, Transfer active=1, Interrupted=0, Repaired=0, To deactivate=0, Broken=0, To activate=0, To reactivate=0
+     233.070  вихід  Breaks&Repair.Activate extra
+              M: Ready=0, Storage=0, Main free=0, Main active=0, Main output=0, Extra free=1, Extra active=1, Extra output=0, Processed=24, Transfer active=1, Interrupted=0, Repaired=0, To deactivate=0, Broken=0, To activate=0, To reactivate=0
+     237.076  вихід  Generator.Receive
+     237.076  вхід   Extra channel.Process
+     237.076  вхід   Generator.Receive
+              M: Ready=0, Storage=0, Main free=0, Main active=0, Main output=0, Extra free=0, Extra active=1, Extra output=0, Processed=24, Transfer active=1, Interrupted=0, Repaired=0, To deactivate=0, Broken=0, To activate=0, To reactivate=0
+     238.732  вихід  Main channel.Process
+     238.732  вхід   Interruption.To storage
+              M: Ready=0, Storage=0, Main free=1, Main active=0, Main output=0, Extra free=0, Extra active=1, Extra output=0, Processed=24, Transfer active=1, Interrupted=0, Repaired=0, To deactivate=0, Broken=0, To activate=0, To reactivate=0
+     238.732  вихід  Interruption.To storage
+              M: Ready=0, Storage=1, Main free=1, Main active=0, Main output=0, Extra free=0, Extra active=1, Extra output=0, Processed=24, Transfer active=1, Interrupted=1, Repaired=0, To deactivate=0, Broken=0, To activate=0, To reactivate=0
+     241.088  вихід  Generator.Receive
+     241.088  вхід   Generator.Receive
+              M: Ready=0, Storage=2, Main free=1, Main active=0, Main output=0, Extra free=0, Extra active=1, Extra output=0, Processed=24, Transfer active=1, Interrupted=1, Repaired=0, To deactivate=0, Broken=0, To activate=0, To reactivate=0
+     246.305  вихід  Extra channel.Process
+     246.305  вхід   Extra channel.Process
+              M: Ready=0, Storage=1, Main free=1, Main active=0, Main output=0, Extra free=0, Extra active=1, Extra output=1, Processed=24, Transfer active=1, Interrupted=1, Repaired=0, To deactivate=0, Broken=0, To activate=0, To reactivate=0
+         ...
+              M: Ready=0, Storage=1, Main free=1, Main active=0, Main output=0, Extra free=0, Extra active=1, Extra output=8, Processed=24, Transfer active=1, Interrupted=1, Repaired=0, To deactivate=0, Broken=0, To activate=0, To reactivate=0
+     300.980  вихід  Extra channel.Process
+     300.980  вхід   Extra channel.Process
+              M: Ready=0, Storage=0, Main free=1, Main active=0, Main output=0, Extra free=0, Extra active=1, Extra output=9, Processed=24, Transfer active=1, Interrupted=1, Repaired=0, To deactivate=0, Broken=0, To activate=0, To reactivate=0
+     302.076  вихід  Breaks&Repair.Repair timeout
+     302.076  вхід   Breaks&Repair.Reactivate main
+     302.076  вхід   Breaks&Repair.Break timeout
+              M: Ready=0, Storage=0, Main free=1, Main active=0, Main output=0, Extra free=0, Extra active=0, Extra output=9, Processed=24, Transfer active=0, Interrupted=1, Repaired=0, To deactivate=0, Broken=0, To activate=0, To reactivate=0
+     302.076  вихід  Breaks&Repair.Reactivate main
+              M: Ready=0, Storage=0, Main free=1, Main active=1, Main output=0, Extra free=0, Extra active=0, Extra output=9, Processed=24, Transfer active=0, Interrupted=1, Repaired=0, To deactivate=0, Broken=0, To activate=0, To reactivate=0
+     306.243  вихід  Extra channel.Process
+              M: Ready=0, Storage=0, Main free=1, Main active=1, Main output=0, Extra free=1, Extra active=0, Extra output=10, Processed=24, Transfer active=0, Interrupted=1, Repaired=0, To deactivate=0, Broken=0, To activate=0, To reactivate=0

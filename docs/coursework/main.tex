@@ -9,7 +9,17 @@
 \kpisetup{
   left-margin = 20mm,  % п. 4.5: поля 2 см з усіх боків
   hyphenation = false, % п. 4.5: переноси слів не використовувати
+  algorithms,          % п. 3.1.3: псевдокод алгоритму імітації
 }
+% Не лишати один рядок абзацу внизу чи вгорі сторінки (висячі рядки)
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\usepackage{needspace} % перенести абзац на нову сторінку, якщо внизу лишається мало місця
+\usepackage{pgf-umlcd} % UML-діаграма класів (розділ 3)
+\usetikzlibrary{arrows.meta}
+% Заголовок файлу в лістингах додатків
+\NewDocumentCommand\srcfile{m}{\par\medskip\noindent\textbf{Файл }\path{#1}\par}
 % Обсяги з таблиці 1.1 методички: вступ 0,5--2 с., розділи 2--15 с., основна частина 30--70 с.
 % check: intro-pages=1-2, chapter-pages=2-15, main-pages=30-70
 \kpiset{
@@ -44,14 +54,12 @@
 \appendices
 \appendix{Стохастична мережа Петрі моделі}
 \input{chapters/app-petri-net}
-\appendix{Лістинг бібліотеки імітації Петрі-об'єктних моделей}
-\todo{лістинг}
-\appendix{Лістинг моделі магістрального каналу}
-\todo{лістинг}
+\appendix{Лістинг бібліотеки імітації Петрі-об'єктних моделей}\label{app:lib}
+\input{chapters/app-lib}
+\appendix{Лістинг моделі магістрального каналу}\label{app:model}
+\input{chapters/app-model}
 \appendix{Лістинг програм експериментального дослідження}
 \todo{лістинг}
-\appendix{Протокол подій}
-\todo{протокол подій}
-\appendix{Таблиця верифікації моделі}
-\todo{таблиця верифікації}
+\appendix{Протокол подій}\label{app:trace}
+\input{chapters/app-trace}
 \end{document}
