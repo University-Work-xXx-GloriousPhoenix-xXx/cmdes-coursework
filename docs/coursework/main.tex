@@ -3,6 +3,8 @@
 \documentclass[coursework]{kpi-thesis}
 \usepackage{kpi-thesis-titles}
 \usepackage{pdflscape} % альбомна сторінка для широкого рисунка (п. 4.5 дозволяє поворот на 90°)
+\usepackage{unicode-math} % формули шрифтом, близьким до Times
+\setmathfont{TeX Gyre Termes Math}
 \kpisetup{bibliography=biblatex, bib-resource=sources.bib}
 \kpisetup{
   left-margin = 20mm,  % п. 4.5: поля 2 см з усіх боків
@@ -40,6 +42,8 @@
 \printbibliography
 
 \appendices
+\appendix{Стохастична мережа Петрі моделі}
+\input{chapters/app-petri-net}
 \appendix{Лістинг бібліотеки імітації Петрі-об'єктних моделей}
 \todo{лістинг}
 \appendix{Лістинг моделі магістрального каналу}
