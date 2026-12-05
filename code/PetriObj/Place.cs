@@ -11,13 +11,13 @@ public sealed class Place(string name, int marks = 0)
     public double Mean => _period > 0 ? _area / _period : Marks;
     public int Max { get; private set; } = marks;
 
-    internal void Add(int k)
+    internal void Add()
     {
-        Marks += k;
+        Marks++;
         if (Marks > Max) Max = Marks;
     }
 
-    internal void Remove(int k) => Marks -= k;
+    internal void Remove() => Marks--;
 
     internal void Accumulate(double dt)
     {

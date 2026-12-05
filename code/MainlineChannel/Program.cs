@@ -6,16 +6,28 @@ Console.OutputEncoding = System.Text.Encoding.UTF8;
 
 var time = Arg("--time", 100_000);
 var warmup = Arg("--warmup", 0);
-var k = Arg("--k", 0);
 var seed = (int)Arg("--seed", 1);
 
-var model = new MainlineModel(new Parameters { K = k }, seed);
+var d = new Parameters();
+var p = new Parameters
+{
+    ArrivalMean = Arg("--arrival", d.ArrivalMean),
+    TransmitMean = Arg("--transmit", d.TransmitMean),
+    FailureMean = Arg("--failure", d.FailureMean),
+    RepairMean = Arg("--repair", d.RepairMean),
+    BackupStartup = Arg("--startup", d.BackupStartup),
+    K = Arg("--k", d.K),
+};
+var k = p.K;
+
+var model = new MainlineModel(p, seed);
 if (args.Contains("--trace")) model.Model.Trace = Console.Out;
 var r = model.Run(time, warmup);
 
 Console.WriteLine($"""
 
     Час моделювання: {time} с (перехідний період {warmup} с), k = {k}, seed = {seed}
+    Параметри: надходження {p.ArrivalMean}±{p.ArrivalDev}, передача {p.TransmitMean}±{p.TransmitDev}, відмова {p.FailureMean}+k±{p.FailureDev}, ремонт {p.RepairMean}±{p.RepairDev}, запуск резервного {p.BackupStartup}
 
     Передано повідомлень:        {r.Transmitted}  (основний {r.TransmittedMain}, резервний {r.TransmittedExtra})
     Перервано передач:           {r.Interrupted}  ({r.InterruptRate * 3600:F3} 1/год, {r.InterruptShare:P2} від переданих)

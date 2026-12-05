@@ -6,6 +6,7 @@ public sealed class Model
     private readonly Place[] _places;
     private readonly Transition[] _transitions;
     private readonly Random _random;
+    private double _time;
 
     public Model(IReadOnlyList<PetriObject> objects, Random random)
     {
@@ -15,16 +16,13 @@ public sealed class Model
         _transitions = objects.SelectMany(o => o.Transitions).ToArray();
     }
 
-    public double Time { get; private set; }
-    public IReadOnlyList<PetriObject> Objects => _objects;
-
     public TextWriter? Trace { get; set; }
 
     public event Action? StatisticsReset;
 
     public void Run(double endTime, double warmup = 0)
     {
-        Time = 0;
+        _time = 0;
         var warmedUp = warmup <= 0;
         if (Trace is not null) AttachTrace(Trace);
 
@@ -38,23 +36,21 @@ public sealed class Model
 
             if (!warmedUp && until >= warmup)
             {
-                Accumulate(warmup - Time);
-                Time = warmup;
+                Accumulate(warmup - _time);
+                _time = warmup;
                 ResetStatistics();
                 warmedUp = true;
             }
-            Accumulate(until - Time);
-            Time = until;
+            Accumulate(until - _time);
+            _time = until;
             if (next > endTime) break;
 
             foreach (var obj in Shuffled())
-                if (obj.NextTime == Time)
-                    obj.Output(Time);
+                if (obj.NextTime == _time)
+                    obj.Output(_time);
             InputAll();
             TraceMarks();
         }
-
-        if (Trace is not null) DetachTrace();
     }
 
     private void InputAll()
@@ -64,7 +60,7 @@ public sealed class Model
         {
             fired = false;
             foreach (var obj in Shuffled())
-                fired |= obj.Input(Time, _random);
+                fired |= obj.Input(_time, _random);
         } while (fired);
     }
 
@@ -89,25 +85,14 @@ public sealed class Model
         StatisticsReset?.Invoke();
     }
 
-    private readonly List<Action> _detach = [];
-
     private void AttachTrace(TextWriter w)
     {
         foreach (var obj in _objects)
             foreach (var t in obj.Transitions)
             {
-                Action<double> enter = time => w.WriteLine($"{time,12:F3}  вхід   {obj.Name}.{t.Name}");
-                Action<double> exit = time => w.WriteLine($"{time,12:F3}  вихід  {obj.Name}.{t.Name}");
-                t.OnEnter += enter;
-                t.OnExit += exit;
-                _detach.Add(() => { t.OnEnter -= enter; t.OnExit -= exit; });
+                t.OnEnter += time => w.WriteLine($"{time,12:F3}  вхід   {obj.Name}.{t.Name}");
+                t.OnExit += time => w.WriteLine($"{time,12:F3}  вихід  {obj.Name}.{t.Name}");
             }
-    }
-
-    private void DetachTrace()
-    {
-        _detach.ForEach(d => d());
-        _detach.Clear();
     }
 
     private void TraceMarks() =>

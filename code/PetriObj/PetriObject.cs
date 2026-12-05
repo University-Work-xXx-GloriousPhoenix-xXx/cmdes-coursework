@@ -5,8 +5,8 @@ public sealed class PetriObject(string name)
     private readonly List<Transition> _transitions = [];
 
     public string Name { get; } = name;
-    public IReadOnlyList<Transition> Transitions => _transitions;
-    public IEnumerable<Place> Places => _transitions.SelectMany(t => t.Places).Distinct();
+    internal IReadOnlyList<Transition> Transitions => _transitions;
+    internal IEnumerable<Place> Places => _transitions.SelectMany(t => t.Places).Distinct();
 
     public Transition this[string transitionName] => _transitions.Single(t => t.Name == transitionName);
 
@@ -16,12 +16,12 @@ public sealed class PetriObject(string name)
         return transition;
     }
 
-    public double NextTime => _transitions.Count == 0 ? double.PositiveInfinity : _transitions.Min(t => t.NextTime);
+    internal double NextTime => _transitions.Min(t => t.NextTime);
 
     internal void Output(double time)
     {
         foreach (var t in _transitions)
-            while (t.NextTime == time)
+            if (t.NextTime == time)
                 t.Exit(time);
     }
 
