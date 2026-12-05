@@ -2,11 +2,11 @@ namespace PetriObj;
 
 public sealed class SampleStatistics
 {
-    private double _m2;
+    private double _squaredDeviations;
 
     public int Count { get; private set; }
     public double Mean { get; private set; }
-    public double StdDev => Count > 1 ? Math.Sqrt(_m2 / (Count - 1)) : 0;
+    public double StdDev => Count > 1 ? Math.Sqrt(_squaredDeviations / (Count - 1)) : 0;
     public double Min { get; private set; } = double.PositiveInfinity;
     public double Max { get; private set; } = double.NegativeInfinity;
 
@@ -15,7 +15,7 @@ public sealed class SampleStatistics
         Count++;
         var delta = x - Mean;
         Mean += delta / Count;
-        _m2 += delta * (x - Mean);
+        _squaredDeviations += delta * (x - Mean);
         if (x < Min) Min = x;
         if (x > Max) Max = x;
     }
@@ -23,7 +23,7 @@ public sealed class SampleStatistics
     public void Reset()
     {
         Count = 0;
-        Mean = _m2 = 0;
+        Mean = _squaredDeviations = 0;
         Min = double.PositiveInfinity;
         Max = double.NegativeInfinity;
     }

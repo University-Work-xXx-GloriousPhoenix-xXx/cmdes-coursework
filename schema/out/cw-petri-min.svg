@@ -2193,6 +2193,14 @@ z
     </g>
    </g>
    <g id="text_24">
+    <!-- p=0 -->
+    <g style="fill: #333333" transform="translate(427.56375 276.736875) scale(0.08 -0.08)">
+     <use xlink:href="#DejaVuSans-Oblique-53"/>
+     <use xlink:href="#DejaVuSans-Oblique-20" transform="translate(63.484375 0)"/>
+     <use xlink:href="#DejaVuSans-Oblique-13" transform="translate(147.28125 0)"/>
+    </g>
+   </g>
+   <g id="text_25">
     <!-- Deactivate main -->
     <g transform="translate(838.554102 119.558008) scale(0.085 -0.085)">
      <defs>
@@ -2233,7 +2241,15 @@ z
      <use xlink:href="#DejaVuSans-51" transform="translate(761.234375 0)"/>
     </g>
    </g>
-   <g id="text_25">
+   <g id="text_26">
+    <!-- p=0 -->
+    <g style="fill: #333333" transform="translate(881.6 145.336875) scale(0.08 -0.08)">
+     <use xlink:href="#DejaVuSans-Oblique-53"/>
+     <use xlink:href="#DejaVuSans-Oblique-20" transform="translate(63.484375 0)"/>
+     <use xlink:href="#DejaVuSans-Oblique-13" transform="translate(147.28125 0)"/>
+    </g>
+   </g>
+   <g id="text_27">
     <!-- Repair timeout -->
     <g transform="translate(635.679609 162.758008) scale(0.085 -0.085)">
      <use xlink:href="#DejaVuSans-35"/>
@@ -2252,7 +2268,7 @@ z
      <use xlink:href="#DejaVuSans-57" transform="translate(702.453125 0)"/>
     </g>
    </g>
-   <g id="text_26">
+   <g id="text_28">
     <!-- d = unif(70, 7) -->
     <g style="fill: #333333" transform="translate(675.2 188.911875) scale(0.08 -0.08)">
      <use xlink:href="#DejaVuSans-Oblique-47"/>
@@ -2272,7 +2288,7 @@ z
      <use xlink:href="#DejaVuSans-Oblique-c" transform="translate(694.03125 0)"/>
     </g>
    </g>
-   <g id="text_27">
+   <g id="text_29">
     <!-- Activate extra -->
     <g transform="translate(638.957695 415.558008) scale(0.085 -0.085)">
      <defs>
@@ -2309,7 +2325,7 @@ z
      <use xlink:href="#DejaVuSans-44" transform="translate(640.890625 0)"/>
     </g>
    </g>
-   <g id="text_28">
+   <g id="text_30">
     <!-- d = 2 -->
     <g style="fill: #333333" transform="translate(657.82125 467.9825) scale(0.08 -0.08)">
      <use xlink:href="#DejaVuSans-Oblique-47"/>
@@ -2319,7 +2335,7 @@ z
      <use xlink:href="#DejaVuSans-Oblique-15" transform="translate(210.84375 0)"/>
     </g>
    </g>
-   <g id="text_29">
+   <g id="text_31">
     <!-- Process main -->
     <g transform="translate(370.217656 134.758008) scale(0.085 -0.085)">
      <use xlink:href="#DejaVuSans-33"/>
@@ -2336,7 +2352,7 @@ z
      <use xlink:href="#DejaVuSans-51" transform="translate(597.59375 0)"/>
     </g>
    </g>
-   <g id="text_30">
+   <g id="text_32">
     <!-- d = unif(7, 3) -->
     <g style="fill: #333333" transform="translate(460 156.311875) scale(0.08 -0.08)">
      <use xlink:href="#DejaVuSans-Oblique-47"/>
@@ -2361,7 +2377,7 @@ z
      <use xlink:href="#DejaVuSans-Oblique-14" transform="translate(147.28125 0)"/>
     </g>
    </g>
-   <g id="text_31">
+   <g id="text_33">
     <!-- To processed -->
     <g transform="translate(98.129727 119.558008) scale(0.085 -0.085)">
      <use xlink:href="#DejaVuSans-37"/>
@@ -2378,7 +2394,7 @@ z
      <use xlink:href="#DejaVuSans-47" transform="translate(582.875 0)"/>
     </g>
    </g>
-   <g id="text_32">
+   <g id="text_34">
     <!-- p=0 -->
     <g style="fill: #333333" transform="translate(117.16375 171.136875) scale(0.08 -0.08)">
      <use xlink:href="#DejaVuSans-Oblique-53"/>
@@ -2386,7 +2402,7 @@ z
      <use xlink:href="#DejaVuSans-Oblique-13" transform="translate(147.28125 0)"/>
     </g>
    </g>
-   <g id="text_33">
+   <g id="text_35">
     <!-- To storage -->
     <g transform="translate(266.029492 332.058008) scale(0.085 -0.085)">
      <use xlink:href="#DejaVuSans-37"/>
@@ -2401,7 +2417,7 @@ z
      <use xlink:href="#DejaVuSans-48" transform="translate(455.421875 0)"/>
     </g>
    </g>
-   <g id="text_34">
+   <g id="text_36">
     <!-- p=1 -->
     <g style="fill: #333333" transform="translate(279.56375 344.684375) scale(0.08 -0.08)">
      <use xlink:href="#DejaVuSans-Oblique-53"/>
