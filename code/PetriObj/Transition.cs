@@ -2,66 +2,60 @@ namespace PetriObj;
 
 public sealed class Transition(string name, Func<double> delay, int priority = 0)
 {
-    private readonly List<(Place Place, int K)> _inputs = [];
-    private readonly List<(Place Place, int K)> _informational = [];
-    private readonly List<(Place Place, int K)> _outputs = [];
-    private readonly List<double> _exitTimes = [];
+    private readonly List<Place> _inputs = [];
+    private readonly List<Place> _informational = [];
+    private readonly List<Place> _outputs = [];
 
-    private double _area;
+    private double _busyTime;
     private double _period;
 
     public string Name { get; } = name;
     public int Priority { get; } = priority;
 
-    public int Buffer => _exitTimes.Count;
-    public double NextTime => _exitTimes.Count == 0 ? double.PositiveInfinity : _exitTimes.Min();
+    public double NextTime { get; private set; } = double.PositiveInfinity;
+    private bool Busy => NextTime < double.PositiveInfinity;
 
-    public double MeanBuffer => _period > 0 ? _area / _period : Buffer;
-    public int Entered { get; private set; }
+    public double MeanBusy => _period > 0 ? _busyTime / _period : Busy ? 1 : 0;
     public int Exited { get; private set; }
 
     public event Action<double>? OnEnter;
     public event Action<double>? OnExit;
 
-    public Transition In(Place place, int k = 1) { _inputs.Add((place, k)); return this; }
+    public Transition In(Place place) { _inputs.Add(place); return this; }
 
-    public Transition Info(Place place, int k = 1) { _informational.Add((place, k)); return this; }
+    public Transition Info(Place place) { _informational.Add(place); return this; }
 
-    public Transition Out(Place place, int k = 1) { _outputs.Add((place, k)); return this; }
+    public Transition Out(Place place) { _outputs.Add(place); return this; }
 
-    internal IEnumerable<Place> Places =>
-        _inputs.Concat(_informational).Concat(_outputs).Select(a => a.Place);
+    internal IEnumerable<Place> Places => _inputs.Concat(_informational).Concat(_outputs);
 
-    public bool CanFire =>
-        _inputs.All(a => a.Place.Marks >= a.K) && _informational.All(a => a.Place.Marks >= a.K);
+    internal bool CanFire =>
+        !Busy && _inputs.All(p => p.Marks > 0) && _informational.All(p => p.Marks > 0);
 
     internal void Enter(double time)
     {
-        foreach (var (place, k) in _inputs) place.Remove(k);
-        _exitTimes.Add(time + delay());
-        Entered++;
+        foreach (var place in _inputs) place.Remove();
+        NextTime = time + delay();
         OnEnter?.Invoke(time);
     }
 
     internal void Exit(double time)
     {
-        _exitTimes.Remove(NextTime);
-        foreach (var (place, k) in _outputs) place.Add(k);
+        NextTime = double.PositiveInfinity;
+        foreach (var place in _outputs) place.Add();
         Exited++;
         OnExit?.Invoke(time);
     }
 
     internal void Accumulate(double dt)
     {
-        _area += Buffer * dt;
+        if (Busy) _busyTime += dt;
         _period += dt;
     }
 
     internal void ResetStatistics()
     {
-        _area = _period = 0;
-        Entered = Exited = 0;
+        _busyTime = _period = 0;
+        Exited = 0;
     }
-
-    public override string ToString() => Name;
 }
