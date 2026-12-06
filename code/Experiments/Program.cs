@@ -13,6 +13,16 @@ var warmup = Arg("--warmup", 2_000);
 var runs = (int)Arg("--runs", 20);
 var k = Arg("--k", 0);
 
+// Parameters of the system changed by the proposals of section 5; the rest are from the task
+var task = new Parameters();
+var parameters = task with
+{
+    RepairMean = Arg("--repair", task.RepairMean),
+    RepairDev = Arg("--repair-dev", task.RepairDev),
+    BackupStartup = Arg("--startup", task.BackupStartup),
+    PenaltyPerSecond = Arg("--penalty", task.PenaltyPerSecond),
+};
+
 switch (command)
 {
     case "transient": Transient(); break;
@@ -36,8 +46,8 @@ static double[] Responses(Results r) =>
 static string[] ResponseNames() =>
     ["profit", "umain", "uextra", "avail", "interrupt_rate", "interrupt_share", "queue", "tmean", "tsd", "tmin", "tmax"];
 
-static Results Simulate(double k, int seed, double time, double warmup) =>
-    new MainlineModel(new Parameters { K = k }, seed).Run(time, warmup);
+Results Simulate(double k, int seed, double time, double warmup) =>
+    new MainlineModel(parameters with { K = k }, seed).Run(time, warmup);
 
 // Means over the interval of length t after the warmup for several seeds at checkpoints t,
 // to find the run length (methodology, formula 3.1). A run with the same seed and a shorter
@@ -165,7 +175,7 @@ void Distribution()
 {
     var every = (int)Arg("--every", 1);
     var width = Arg("--width", 1);
-    var model = new MainlineModel(new Parameters { K = k }, (int)Arg("--seed", 1));
+    var model = new MainlineModel(parameters with { K = k }, (int)Arg("--seed", 1));
     var sample = new List<double>();
     var count = 0;
     model.Delivered += (t, x) =>
