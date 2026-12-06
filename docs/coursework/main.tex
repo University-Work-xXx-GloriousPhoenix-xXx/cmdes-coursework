@@ -32,7 +32,13 @@
 % з посиланнями змісту й закладок, і ті вели на останню сторінку. Номер додатка цього не має.
 \makeatletter
 \def\Hy@AlphNoErr#1{\number\value{#1}}
+% Анотація: автор, група і тема з \kpiset, обсяги -- з build/main.kpistats попереднього прогону
+\newcommand\workstudent{\kpi@g{student}}
+\newcommand\workgroup{\kpi@g{group}}
+\newcommand\worktitle{\kpi@g{title}}
+\newcommand\workstudentof{\kpi@ifmale{студента}{студентки}}
 \makeatother
+\kpiloadstats{main}{build/main.kpistats}
 % Заголовок файлу в лістингах додатків
 \NewDocumentCommand\srcfile{m}{\par\medskip\noindent\textbf{Файл }\path{#1}\par}
 % Обсяги з таблиці 1.1 методички: вступ 0,5--2 с., розділи 2--15 с., основна частина 30--70 с.
