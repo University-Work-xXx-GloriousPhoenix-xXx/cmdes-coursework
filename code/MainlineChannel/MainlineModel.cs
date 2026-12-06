@@ -15,6 +15,8 @@ public sealed class MainlineModel
     public Model Model { get; init; }
     public SampleStatistics TransferTime { get; } = new();
 
+    public event Action<double, double>? Delivered;
+
     public MainlineModel(Parameters p, int seed)
     {
         _p = p;
@@ -37,9 +39,9 @@ public sealed class MainlineModel
         _processMain.OnEnter += _ => _mainMessage = Dequeue();
         _processMain.OnExit += _ => _mainOutput = _mainMessage;
         _toStorage.OnExit += _ => _queue.AddFirst(_mainOutput);
-        _toProcessed.OnExit += t => TransferTime.Add(t - _mainOutput);
+        _toProcessed.OnExit += t => Deliver(t, _mainOutput);
         _processExtra.OnEnter += _ => _extraMessage = Dequeue();
-        _processExtra.OnExit += t => TransferTime.Add(t - _extraMessage);
+        _processExtra.OnExit += t => Deliver(t, _extraMessage);
         Model.StatisticsReset += TransferTime.Reset;
     }
 
@@ -69,6 +71,12 @@ public sealed class MainlineModel
             TransferTimeStdDev: TransferTime.StdDev,
             TransferTimeMin: TransferTime.Min,
             TransferTimeMax: TransferTime.Max);
+    }
+
+    private void Deliver(double time, double arrival)
+    {
+        TransferTime.Add(time - arrival);
+        Delivered?.Invoke(time, time - arrival);
     }
 
     private double Dequeue()
