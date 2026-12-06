@@ -1,0 +1,54 @@
+% Титульний аркуш за зразком кафедри: зображення КПІ, двостовпцевий блок «Керівник / Виконавець»,
+% члени комісії. Дані -- з \kpiset у main.tex.
+\makeatletter
+\begingroup
+\newgeometry{left=20mm,right=20mm,top=20mm,bottom=20mm}%
+\thispagestyle{empty}%
+\setstretch{1.15}%
+% Дата: день, місяць і дві останні цифри року -- на підкресленнях, як у бланку
+\newcommand\titledate[3]{«\sigtextline{0.7cm}{#1}» \sigtextline{2.8cm}{#2} 20\sigtextline{0.5cm}{#3} р.}%
+\begin{center}
+\includegraphics[width=10.3cm]{media/kpi-building.png}
+
+\vspace{0.6cm}
+МІНІСТЕРСТВО ОСВІТИ І НАУКИ УКРАЇНИ
+
+НАЦІОНАЛЬНИЙ ТЕХНІЧНИЙ УНІВЕРСИТЕТ УКРАЇНИ
+
+«КИЇВСЬКИЙ ПОЛІТЕХНІЧНИЙ ІНСТИТУТ імені ІГОРЯ СІКОРСЬКОГО»
+
+КАФЕДРА ІНФОРМАТИКИ ТА ПРОГРАМНОЇ ІНЖЕНЕРІЇ
+
+\vspace{1.85cm}
+Курсова робота з освітнього компонента
+
+«\kpi@g{discipline}»
+
+\vspace{0.5cm}
+Тема: \textbf{\kpi@g{title}}
+\end{center}
+
+\vspace{1.95cm}
+\noindent
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{8.2cm}@{\hspace{1cm}}>{\raggedright\arraybackslash}p{7.8cm}@{}}
+\textbf{Керівник:} & \textbf{Виконавець:} \\
+\kpi@g{advisor} & \kpi@g{student} \\
+«Допущено до захисту» & \kpiStudentWord\ групи \kpi@g{group} \\
+& залікова книжка № \kpi@gradebook \\[0.35cm]
+\sigline{6cm} & \sigline{6cm} \\
+\titledate{}{}{26} & \titledate{6}{грудня}{26} \\[0.6cm]
+Захищено з оцінкою & \\
+\sigline{6cm} & \\[0.3cm]
+Члени комісії: & \\
+\sigline{6cm} & \workcommissionone \\
+\sigline{6cm} & \workcommissiontwo \\
+\end{tabular}
+
+\vfill
+\begin{center}
+\textbf{\kpi@g{city} -- \kpi@g{year}}
+\end{center}
+\restoregeometry
+\endgroup
+\clearpage
+\makeatother
