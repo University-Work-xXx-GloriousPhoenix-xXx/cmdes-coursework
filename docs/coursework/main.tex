@@ -32,8 +32,8 @@
 % з посиланнями змісту й закладок, і ті вели на останню сторінку. Номер додатка цього не має.
 \makeatletter
 \def\Hy@AlphNoErr#1{\number\value{#1}}
-% Анотація: автор, група і тема з \kpiset, обсяги -- з build/main.kpistats попереднього прогону
-\newcommand\workstudent{\kpi@g{student}}
+% Анотація: група і тема з \kpiset, автор у родовому відмінку, обсяги -- з build/main.kpistats попереднього прогону
+\newcommand\workstudent{Приходька Романа Юрійовича} % родовий відмінок: «студента групи ... кого»
 \newcommand\workgroup{\kpi@g{group}}
 \newcommand\worktitle{\kpi@g{title}}
 \newcommand\workstudentof{\kpi@ifmale{студента}{студентки}}
@@ -45,18 +45,21 @@
 % check: intro-pages=1-2, chapter-pages=2-15, main-pages=30-70
 \kpiset{
   title         = {Імітаційна модель магістрального каналу передачі даних на основі формалізму Петрі-об'єктної моделі},
-  discipline    = {Моделювання систем. Курсова робота},
-  group         = {\todo{ІП-XX}},
-  course        = {\todo{III}},
+  discipline    = {Компʼютерне моделювання дискретно-подійних систем. Курсова робота},
+  group         = {ІП-34},
+  course        = {IV},
   gender        = {m},
-  student       = {\todo{Прізвище Ім'я По батькові}},
-  gradebook     = {\todo{номер залікової книжки}},
-  advisor       = {\todo{посада, науковий ступінь, Прізвище І. П.}},
+  student       = {Приходько Роман Юрійович},
+  gradebook     = {КВ14308972},
+  advisor       = {асистент Коринецький Дмитро Сергійович},
   year          = {2026},
 }
+% Члени комісії на титульному аркуші
+\newcommand\workcommissionone{Олександр СТЕЛЬМАХ}
+\newcommand\workcommissiontwo{Дмитро КОРИНЕЦЬКИЙ}
 
 \begin{document}
-\kpiCourseworkTitle
+\input{chapters/00-title}
 \mainmatter
 
 \input{chapters/00-task}
