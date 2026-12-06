@@ -136,7 +136,7 @@ static double HalfWidth(double[] x) => Math.Sqrt(20) * StdDev(x) / Math.Sqrt(x.L
 // of profit with k = from (the same seeds, common random numbers)
 void Grid()
 {
-    double from = Arg("--from", 0), to = Arg("--to", 1_000), step = Arg("--step", 100);
+    double from = Arg("--from", 0), to = Arg("--to", 300), step = Arg("--step", 25);
     var name = Text("--name", "grid");
     using var w = new StreamWriter(Path.Combine(outDir, $"{name}.csv"));
     w.WriteLine("k,profit,profit_hw,diff,diff_hw,umain,uextra,avail,interrupt_rate,tmean");

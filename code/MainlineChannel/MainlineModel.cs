@@ -12,7 +12,7 @@ public sealed class MainlineModel
     private readonly LinkedList<double> _queue = new();
     private double _mainMessage, _mainOutput, _extraMessage;
 
-    public Model Model { get; init; }
+    public Model Model { get; }
     public SampleStatistics TransferTime { get; } = new();
 
     public event Action<double, double>? Delivered;

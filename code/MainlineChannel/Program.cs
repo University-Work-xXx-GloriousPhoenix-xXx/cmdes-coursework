@@ -18,7 +18,6 @@ var p = new Parameters
     BackupStartup = Arg("--startup", d.BackupStartup),
     K = Arg("--k", d.K),
 };
-var k = p.K;
 
 var model = new MainlineModel(p, seed);
 if (args.Contains("--trace")) model.Model.Trace = Console.Out;
@@ -26,7 +25,7 @@ var r = model.Run(time, warmup);
 
 Console.WriteLine($"""
 
-    Час моделювання: {time} с (перехідний період {warmup} с), k = {k}, seed = {seed}
+    Час моделювання: {time} с (перехідний період {warmup} с), k = {p.K}, seed = {seed}
     Параметри: надходження {p.ArrivalMean}±{p.ArrivalDev}, передача {p.TransmitMean}±{p.TransmitDev}, відмова {p.FailureMean}+k±{p.FailureDev}, ремонт {p.RepairMean}±{p.RepairDev}, запуск резервного {p.BackupStartup}
 
     Передано повідомлень:        {r.Transmitted}  (основний {r.TransmittedMain}, резервний {r.TransmittedExtra})
