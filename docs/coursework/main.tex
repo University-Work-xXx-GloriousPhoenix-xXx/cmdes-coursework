@@ -18,6 +18,9 @@
 \usepackage{needspace} % перенести абзац на нову сторінку, якщо внизу лишається мало місця
 \usepackage{pgf-umlcd} % UML-діаграма класів (розділ 3)
 \usetikzlibrary{arrows.meta}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}} % стовпець таблиці з вирівнюванням по центру
+\usepackage{pgfplots} % графіки результатів експериментів (розділ 4) за файлами data/*.csv
+\pgfplotsset{compat=1.18, scaled ticks=false, /pgf/number format/use comma, /pgf/number format/1000 sep={\,}}
 % Заголовок файлу в лістингах додатків
 \NewDocumentCommand\srcfile{m}{\par\medskip\noindent\textbf{Файл }\path{#1}\par}
 % Обсяги з таблиці 1.1 методички: вступ 0,5--2 с., розділи 2--15 с., основна частина 30--70 с.
@@ -58,8 +61,8 @@
 \input{chapters/app-lib}
 \appendix{Лістинг моделі магістрального каналу}\label{app:model}
 \input{chapters/app-model}
-\appendix{Лістинг програм експериментального дослідження}
-\todo{лістинг}
+\appendix{Лістинг програми експериментального дослідження}\label{app:experiments}
+\input{chapters/app-experiments}
 \appendix{Протокол подій}\label{app:trace}
 \input{chapters/app-trace}
 \end{document}
