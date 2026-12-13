@@ -54,7 +54,6 @@
 \operation{+ Run(endTime, warmup) : Results}
 \operation{- Generator(\ldots) : PetriObject}
 \operation{- Channel(\ldots) : PetriObject}
-\operation{- Interruption(\ldots) : PetriObject}
 \operation{- BreaksRepair(\ldots) : PetriObject}
 \end{class}
 
@@ -99,18 +98,21 @@
 \end{class}
 
 \begin{class}[text width=5.9cm]{Transition}{6.6,-12.4}
-\attribute{- inputs, informational, outputs : Place[]}
+\attribute{- inputs, informational : Place[]}
+\attribute{- holding, outputs : Place[]}
 \attribute{- delay : Func<double>}
 \attribute{- busyTime, period : double}
 \attribute{+ Name : string}
 \attribute{+ Priority : int}
 \attribute{+ NextTime, MeanBusy : double}
-\attribute{+ Exited : int}
-\attribute{+ OnEnter, OnExit : event}
-\operation{+ In(place), Info(place), Out(place) : Transition}
+\attribute{+ Exited, Interrupted : int}
+\attribute{+ OnEnter, OnExit, OnInterrupt : event}
+\operation{+ In(place), Info(place) : Transition}
+\operation{+ Hold(place), Out(place) : Transition}
 \operation{- Busy : bool}
 \operation{\textasciitilde{} CanFire : bool}
 \operation{\textasciitilde{} Enter(time), Exit(time)}
+\operation{\textasciitilde{} Interrupt(time)}
 \operation{\textasciitilde{} Accumulate(dt), ResetStatistics()}
 \end{class}
 
@@ -119,7 +121,10 @@
 \attribute{+ Marks : int}
 \attribute{+ Mean : double}
 \attribute{+ Max : int}
+\attribute{- holders : Transition[]}
 \operation{\textasciitilde{} Add(), Remove()}
+\operation{\textasciitilde{} AddHolder(t)}
+\operation{\textasciitilde{} InterruptHolders(time)}
 \operation{\textasciitilde{} Accumulate(dt)}
 \operation{\textasciitilde{} ResetStatistics()}
 \end{class}

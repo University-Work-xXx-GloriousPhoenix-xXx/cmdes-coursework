@@ -1,10 +1,10 @@
-На рисунку~\ref{fig:petri-net} наведено стохастичну мережу Петрі, яку отримано з Петрі-об'єктної моделі заміною кожної групи ототожнених позицій однією позицією. Позиції Main free, Main output і перехід Process main походять з екземпляра Main channel, позиції Extra free, Processed extra і перехід Process extra -- з екземпляра Extra channel, позиція Processed main -- з позиції Processed об'єкта Interruption. Решта позицій і переходів мають ті самі назви, що й у Петрі-об'єктах. Позначення відповідають таблиці~\ref{tab:notation}.
+На рисунку~\ref{fig:petri-net} наведено стохастичну мережу Петрі з дугою утримання, яку отримано з Петрі-об'єктної моделі заміною кожної групи ототожнених позицій однією позицією. Позиції Main free, Processed main і перехід Process main походять з екземпляра Main channel, позиції Extra free, Processed extra і перехід Process extra -- з екземпляра Extra channel; позиції Processed main і Processed extra відповідають позиціям Output цих екземплярів. Дуга від позиції Main active до переходу Process main -- дуга утримання, від позиції Extra active до переходу Process extra -- інформаційна дуга. Решта позицій і переходів мають ті самі назви, що й у Петрі-об'єктах. Позначення відповідають таблиці~\ref{tab:notation}.
 
 \begin{landscape}
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.97\linewidth]{media/petri-net.png}
-\caption{Стохастична мережа Петрі, що відповідає Петрі-об'єктній моделі}
+\caption{Стохастична мережа Петрі з дугою утримання, що відповідає Петрі-об'єктній моделі}
 \label{fig:petri-net}
 \end{figure}
 \end{landscape}
