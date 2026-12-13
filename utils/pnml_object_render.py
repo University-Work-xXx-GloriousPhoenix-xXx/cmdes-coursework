@@ -66,10 +66,7 @@ def parse(fn):
                     prio=int(pr.num(ts, "priority", 0)),
                     prob=pr.num(ts, "probability", 1.0), horiz=False)
             elif el.tag == P + "arc":
-                info = el.findtext("p:toolspecific/p:informational", namespaces=NS)
-                w = pr.txt(el, "p:inscription/p:text")
-                arcs.append(dict(s=el.get("source"), t=el.get("target"),
-                                 info=(info == "true"), w=int(w) if w else 1))
+                arcs.append(pr.arc_dict(el))
         objects.append(dict(name=po.get("name") or pr.txt(page, "p:name/p:text"),
                             x=float(po.get("x", 0)), y=float(po.get("y", 0)),
                             w=float(po.get("width", 300)), h=float(po.get("height", 200)),
@@ -203,7 +200,7 @@ def place_labels(places, trans, arcs):
 
 
 # ----------------------------------------------------------- type nets
-def render_type(o, tname, instances, out):
+def render_type(o, tname, instances, out, notes=None):
     places = {k: dict(v) for k, v in o["places"].items()}
     for pid in o["refs"]:          # marking of a fused place belongs to its owner
         places[pid]["m"] = 0
@@ -214,7 +211,7 @@ def render_type(o, tname, instances, out):
     nodes = list(places.values()) + list(trans.values())
     x0 = min([n["x"] - 30 for n in nodes] + [b[0] for b in boxes]) - 15
     x1 = max([n["x"] + 30 for n in nodes] + [b[2] for b in boxes]) + 15
-    y0 = min([n["y"] - 30 for n in nodes] + [b[1] for b in boxes]) - 45
+    y0 = min([n["y"] - 30 for n in nodes] + [b[1] for b in boxes]) - 45 - 13 * len(notes or [])
     y1 = max([n["y"] + 30 for n in nodes] + [b[3] for b in boxes]) + 15
     fig, ax = pr.new_canvas(x0, y0, x1, y1)
     title = tname
@@ -222,6 +219,9 @@ def render_type(o, tname, instances, out):
             ha="left", va="top")
     if len(instances) > 1:
         ax.text(x0 + 12, y0 + 27, "%d instances: %s" % (len(instances), ", ".join(instances)),
+                fontsize=8, family=FONT, ha="left", va="top", color="#444444")
+    for k, line in enumerate(notes or []):
+        ax.text(x0 + 12, y0 + 40 + 13 * k, line,
                 fontsize=8, family=FONT, ha="left", va="top", color="#444444")
     # every instance has its own fusions: shade the union of their ports
     pr.draw_net(ax, places, trans, arcs, label_off, info_off, ports=o["all_ports"])
@@ -506,6 +506,31 @@ def shared_priorities(objects, links):
                 t["force_p"] = True
 
 
+def hold_variants(objects, members):
+    """A hold arc and an informational arc between the same nodes are one parameter of
+    the type: the first instance's net draws the arc as a hold arc if some instance has
+    it, and the caption says which instances have which kind."""
+    first = objects[members[0]]
+    name = lambda o, nid: {**o["places"], **o["trans"]}[nid]["name"]
+    kinds = {}
+    for i in members:
+        o = objects[i]
+        for a in o["arcs"]:
+            if a["info"]:
+                kinds.setdefault((name(o, a["s"]), name(o, a["t"])), {})[o["name"]] = a["hold"]
+    notes = []
+    for (s, t), by in kinds.items():
+        if len(set(by.values())) > 1:
+            for a in first["arcs"]:
+                if (name(first, a["s"]), name(first, a["t"])) == (s, t):
+                    a["hold"] = True
+            held = [n for n, h in by.items() if h]
+            read = [n for n, h in by.items() if not h]
+            notes.append("%s \u2192 %s: hold arc in %s, informational in %s"
+                         % (s, t, ", ".join(held), ", ".join(read)))
+    return notes
+
+
 def main(src, out_dir, params_path=None):
     objects, links = parse(src)
     params = pr.load_params(src, params_path)
@@ -528,9 +553,10 @@ def main(src, out_dir, params_path=None):
         forced = {n["name"] for i in t["members"] for n in objects[i]["trans"].values() if n.get("force_p")}
         for n in first["trans"].values():
             n["force_p"] = n["name"] in forced
+        notes = hold_variants(objects, t["members"])
         slug = "".join(ch if ch.isalnum() else "-" for ch in t["name"]).strip("-").lower()
         render_type(first, t["name"], [objects[i]["name"] for i in t["members"]],
-                    os.path.join(out_dir, "type-" + slug))
+                    os.path.join(out_dir, "type-" + slug), notes)
     render_links(objects, links, os.path.join(out_dir, "links"))
     render_links(objects, links, os.path.join(out_dir, "chain"), compact=True)
     for t in types:

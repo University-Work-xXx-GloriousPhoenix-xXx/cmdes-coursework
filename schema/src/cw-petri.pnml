@@ -102,26 +102,10 @@
       </place>
       <place id="p-p10-b63841b0">
         <name>
-          <text>Main output</text>
-        </name>
-        <graphics>
-          <position x="-476" y="-177"/>
-        </graphics>
-      </place>
-      <place id="p-p3-f7301024">
-        <name>
-          <text>Transfer active</text>
-        </name>
-        <graphics>
-          <position x="-373" y="82"/>
-        </graphics>
-      </place>
-      <place id="p-p11-fc0677d8">
-        <name>
           <text>Processed main</text>
         </name>
         <graphics>
-          <position x="-766" y="-177"/>
+          <position x="-476" y="-177"/>
         </graphics>
       </place>
       <place id="p-p1-228a838c">
@@ -144,14 +128,6 @@
         </initialMarking>
         <graphics>
           <position x="-448" y="316"/>
-        </graphics>
-      </place>
-      <place id="p-p1-823983c5">
-        <name>
-          <text>Interrupted</text>
-        </name>
-        <graphics>
-          <position x="-370" y="-34"/>
         </graphics>
       </place>
       <transition id="t-t1-972cee87">
@@ -254,25 +230,6 @@
           <position x="-288" y="-178"/>
         </graphics>
       </transition>
-      <transition id="t-t3-c6e51b95">
-        <name>
-          <text>To processed</text>
-        </name>
-        <graphics>
-          <position x="-679" y="-177"/>
-        </graphics>
-      </transition>
-      <transition id="t-t5-385ba62e">
-        <name>
-          <text>To storage</text>
-        </name>
-        <toolspecific tool="PetriObjModel" version="2.8.1">
-          <priority>1</priority>
-        </toolspecific>
-        <graphics>
-          <position x="-478" y="25"/>
-        </graphics>
-      </transition>
       <arc id="arc-cd2f45ef" source="p-p1-f508d6a8" target="t-t1-972cee87">
         <inscription>
           <text>1</text>
@@ -308,7 +265,7 @@
           <text>1</text>
         </inscription>
         <toolspecific tool="PetriObjModel" version="2.8.1">
-          <informational>true</informational>
+          <hold>true</hold>
         </toolspecific>
       </arc>
       <arc id="arc-f9de08ac" source="p-p6-10bf0fec" target="t-t1-a7ec6f08">
@@ -335,29 +292,6 @@
         </inscription>
       </arc>
       <arc id="arc-1098142d" source="p-p9-382d4390" target="t-t4-8adf96b7">
-        <inscription>
-          <text>1</text>
-        </inscription>
-      </arc>
-      <arc id="arc-6e52861e" source="p-p10-b63841b0" target="t-t5-385ba62e">
-        <inscription>
-          <text>1</text>
-        </inscription>
-      </arc>
-      <arc id="arc-61f974d5" source="p-p10-b63841b0" target="t-t3-c6e51b95">
-        <inscription>
-          <text>1</text>
-        </inscription>
-      </arc>
-      <arc id="arc-b691e548" source="p-p3-f7301024" target="t-t5-385ba62e">
-        <inscription>
-          <text>1</text>
-        </inscription>
-        <toolspecific tool="PetriObjModel" version="2.8.1">
-          <informational>true</informational>
-        </toolspecific>
-      </arc>
-      <arc id="arc-3379f10f" source="p-p3-f7301024" target="t-t1-a7ec6f08">
         <inscription>
           <text>1</text>
         </inscription>
@@ -427,32 +361,12 @@
           <text>1</text>
         </inscription>
       </arc>
-      <arc id="arc-212c2e39" source="t-t1-6e3e5a88" target="p-p3-f7301024">
-        <inscription>
-          <text>1</text>
-        </inscription>
-      </arc>
-      <arc id="arc-f46604fe" source="t-t3-c6e51b95" target="p-p11-fc0677d8">
-        <inscription>
-          <text>1</text>
-        </inscription>
-      </arc>
       <arc id="arc-58d4f2ab" source="t-t2-e18e4d80" target="p-p2-ca318f6e">
         <inscription>
           <text>1</text>
         </inscription>
       </arc>
       <arc id="arc-5849053e" source="t-t1-9fa6eee8" target="p-p1-228a838c">
-        <inscription>
-          <text>1</text>
-        </inscription>
-      </arc>
-      <arc id="arc-2735afcf" source="t-t5-385ba62e" target="p-p1-823983c5">
-        <inscription>
-          <text>1</text>
-        </inscription>
-      </arc>
-      <arc id="arc-73f4fb9f" source="t-t5-385ba62e" target="p-p2-99fc5b8d">
         <inscription>
           <text>1</text>
         </inscription>

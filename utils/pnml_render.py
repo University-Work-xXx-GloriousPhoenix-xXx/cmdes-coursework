@@ -28,6 +28,7 @@ R = 17            # place radius
 BAR_T, BAR_L = 8, 42   # transition bar thickness / length
 DOT = 3.6         # token radius
 HEAD_L, HEAD_W = 10, 4.2
+HOLD_GAP = 6      # distance between the two chevrons of a hold arc
 PAIR_OFF = 7      # half distance between the two arcs of a two-way link
 SNAP = 10         # align a place with its transition if closer than this
 FONT = "DejaVu Sans"
@@ -71,6 +72,17 @@ def num(ts, tag, default):
     return float(v) if v else default
 
 
+def arc_dict(a):
+    """An arc of PNML. A hold arc (toolspecific <hold>true</hold>) is an informational
+    arc whose condition must hold during the whole delay of the transition: losing the
+    marker interrupts the firing. It is drawn dashed with a double open arrowhead."""
+    info = a.findtext("p:toolspecific/p:informational", namespaces=NS) == "true"
+    hold = a.findtext("p:toolspecific/p:hold", namespaces=NS) == "true"
+    w = txt(a, "p:inscription/p:text")
+    return dict(s=a.get("source"), t=a.get("target"), info=info or hold, hold=hold,
+                w=int(w) if w else 1)
+
+
 def parse(fn):
     root = ET.parse(fn).getroot()
     places, trans, arcs = {}, {}, []
@@ -93,10 +105,7 @@ def parse(fn):
             prob=num(ts, "probability", 1.0),
             horiz=False)
     for a in root.iter("{%s}arc" % NS["p"]):
-        info = a.findtext("p:toolspecific/p:informational", namespaces=NS)
-        w = txt(a, "p:inscription/p:text")
-        arcs.append(dict(s=a.get("source"), t=a.get("target"),
-                         info=(info == "true"), w=int(w) if w else 1))
+        arcs.append(arc_dict(a))
     return places, trans, arcs
 
 
@@ -283,12 +292,22 @@ def draw_net(ax, places, trans, arcs, label_off=None, info_off=None, ports=()):
         ax_, ay_ = exit_point(src, src["x"] + nx, src["y"] + ny, ux, uy)
         bx, by = exit_point(dst, dst["x"] + nx, dst["y"] + ny, -ux, -uy)
         hx, hy = bx - ux * HEAD_L, by - uy * HEAD_L
-        ax.plot([ax_, hx], [ay_, hy], color="black", lw=1.1,
-                linestyle=(0, (4, 3)) if a["info"] else "-",
-                solid_capstyle="butt", zorder=1)
         px, py = -uy * HEAD_W, ux * HEAD_W
-        ax.add_patch(Polygon([(bx, by), (hx + px, hy + py), (hx - px, hy - py)],
-                             closed=True, color="black", lw=0, zorder=2))
+        if a.get("hold"):
+            # dashed line up to the tip and two open chevrons
+            ax.plot([ax_, bx], [ay_, by], color="black", lw=1.1, linestyle=(0, (4, 3)),
+                    solid_capstyle="butt", zorder=1)
+            for back in (0, HOLD_GAP):
+                tx, ty = bx - ux * back, by - uy * back
+                cx, cy = tx - ux * HEAD_L, ty - uy * HEAD_L
+                ax.plot([cx + px * 1.2, tx, cx - px * 1.2], [cy + py * 1.2, ty, cy - py * 1.2],
+                        color="black", lw=1.2, solid_joinstyle="miter", zorder=2)
+        else:
+            ax.plot([ax_, hx], [ay_, hy], color="black", lw=1.1,
+                    linestyle=(0, (4, 3)) if a["info"] else "-",
+                    solid_capstyle="butt", zorder=1)
+            ax.add_patch(Polygon([(bx, by), (hx + px, hy + py), (hx - px, hy - py)],
+                                 closed=True, color="black", lw=0, zorder=2))
         if a["w"] != 1:
             ax.text((ax_ + bx) / 2 + px * 2.5, (ay_ + by) / 2 + py * 2.5, str(a["w"]),
                     fontsize=8, ha="center", va="center", family=FONT)
