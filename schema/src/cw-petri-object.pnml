@@ -139,7 +139,7 @@
           <text>1</text>
         </inscription>
         <toolspecific tool="PetriObjModel" version="2.8.1">
-          <informational>true</informational>
+          <hold>true</hold>
         </toolspecific>
       </arc>
       <arc id="arc-e04a9de3" source="t-11d60fc9-b6ec7abe" target="p-e6e8d411-b24ce0cd">
@@ -247,119 +247,10 @@
     </page>
     <page id="object3">
       <name>
-        <text>Interruption</text>
-      </name>
-      <toolspecific tool="PetriObjModel" version="2.8.1">
-        <petriObject contentVisible="true" height="350" index="3" modelId="o_c5bf440dbf34a1cfa2519867e0f1a7d7" name="Interruption" priority="0" width="510" x="140" y="-260"/>
-      </toolspecific>
-      <referencePlace id="p-68324eec-29c2c02a" ref="p-7f483c44-29c2c02a">
-        <name>
-          <text>Output</text>
-        </name>
-        <toolspecific tool="PetriObjModel" version="2.8.1">
-          <referenceRole>fusion</referenceRole>
-        </toolspecific>
-        <graphics>
-          <position x="330" y="-190"/>
-        </graphics>
-      </referencePlace>
-      <place id="p-77c531fb-e6f641ae">
-        <name>
-          <text>Processed</text>
-        </name>
-        <graphics>
-          <position x="590" y="-190"/>
-        </graphics>
-      </place>
-      <referencePlace id="p-6f5d2b91-8c4aa541" ref="p-cf615345-8c4aa541">
-        <name>
-          <text>Storage</text>
-        </name>
-        <toolspecific tool="PetriObjModel" version="2.8.1">
-          <referenceRole>fusion</referenceRole>
-        </toolspecific>
-        <graphics>
-          <position x="200" y="-80"/>
-        </graphics>
-      </referencePlace>
-      <place id="p-eaf0189f-12c37c42">
-        <name>
-          <text>Interrupted</text>
-        </name>
-        <graphics>
-          <position x="460" y="-80"/>
-        </graphics>
-      </place>
-      <referencePlace id="p-bf03a969-6950810f" ref="p-e959698f-dd13c5d0">
-        <name>
-          <text>Transfer</text>
-        </name>
-        <toolspecific tool="PetriObjModel" version="2.8.1">
-          <referenceRole>fusion</referenceRole>
-        </toolspecific>
-        <graphics>
-          <position x="330" y="30"/>
-        </graphics>
-      </referencePlace>
-      <transition id="t-b84e3a4e-e24f5985">
-        <name>
-          <text>To processed</text>
-        </name>
-        <graphics>
-          <position x="460" y="-190"/>
-        </graphics>
-      </transition>
-      <transition id="t-3efe5608-aa488fb4">
-        <name>
-          <text>To storage</text>
-        </name>
-        <toolspecific tool="PetriObjModel" version="2.8.1">
-          <priority>1</priority>
-        </toolspecific>
-        <graphics>
-          <position x="331" y="-80"/>
-        </graphics>
-      </transition>
-      <arc id="arc-16e7b4d8" source="p-68324eec-29c2c02a" target="t-b84e3a4e-e24f5985">
-        <inscription>
-          <text>1</text>
-        </inscription>
-      </arc>
-      <arc id="arc-607ebd6e" source="p-68324eec-29c2c02a" target="t-3efe5608-aa488fb4">
-        <inscription>
-          <text>1</text>
-        </inscription>
-      </arc>
-      <arc id="arc-6348afd1" source="p-bf03a969-6950810f" target="t-3efe5608-aa488fb4">
-        <inscription>
-          <text>1</text>
-        </inscription>
-        <toolspecific tool="PetriObjModel" version="2.8.1">
-          <informational>true</informational>
-        </toolspecific>
-      </arc>
-      <arc id="arc-5f7eb081" source="t-b84e3a4e-e24f5985" target="p-77c531fb-e6f641ae">
-        <inscription>
-          <text>1</text>
-        </inscription>
-      </arc>
-      <arc id="arc-5c58ddc0" source="t-3efe5608-aa488fb4" target="p-6f5d2b91-8c4aa541">
-        <inscription>
-          <text>1</text>
-        </inscription>
-      </arc>
-      <arc id="arc-ac258376" source="t-3efe5608-aa488fb4" target="p-eaf0189f-12c37c42">
-        <inscription>
-          <text>1</text>
-        </inscription>
-      </arc>
-    </page>
-    <page id="object4">
-      <name>
         <text>Breaks&amp;Repair</text>
       </name>
       <toolspecific tool="PetriObjModel" version="2.8.1">
-        <petriObject contentVisible="true" height="502" index="4" modelId="o_046163d119e51315bf1dadf15747dec1" name="Breaks&amp;Repair" priority="0" width="749" x="687" y="-309"/>
+        <petriObject contentVisible="true" height="502" index="3" modelId="o_046163d119e51315bf1dadf15747dec1" name="Breaks&amp;Repair" priority="0" width="749" x="687" y="-309"/>
       </toolspecific>
       <place id="p-9c53ad98-1aa1b210">
         <name>
@@ -405,14 +296,6 @@
         </name>
         <graphics>
           <position x="1250" y="22"/>
-        </graphics>
-      </place>
-      <place id="p-e959698f-dd13c5d0">
-        <name>
-          <text>Transfer active</text>
-        </name>
-        <graphics>
-          <position x="747" y="22"/>
         </graphics>
       </place>
       <place id="p-beb26467-0da1ef12">
@@ -522,11 +405,6 @@
           <text>1</text>
         </inscription>
       </arc>
-      <arc id="arc-03678e73" source="p-e959698f-dd13c5d0" target="t-16af3561-5af43aba">
-        <inscription>
-          <text>1</text>
-        </inscription>
-      </arc>
       <arc id="arc-07eb7abf" source="t-366d4a03-419c43fe" target="p-beb26467-0da1ef12">
         <inscription>
           <text>1</text>
@@ -543,11 +421,6 @@
         </inscription>
       </arc>
       <arc id="arc-12cab575" source="t-51a5b996-836a7316" target="p-a404c7a9-c98dbc22">
-        <inscription>
-          <text>1</text>
-        </inscription>
-      </arc>
-      <arc id="arc-77b247d5" source="t-51a5b996-836a7316" target="p-e959698f-dd13c5d0">
         <inscription>
           <text>1</text>
         </inscription>
@@ -571,12 +444,9 @@
     <toolspecific tool="PetriObjModel" version="2.8.1">
       <petriObjectLinks>
         <link sourceElement="0" sourceElementId="p-ffd5f963-8c4aa541" sourceObject="1" targetElement="1" targetElementId="p-cf615345-8c4aa541" targetObject="0" type="placeFusion"/>
-        <link sourceElement="2" sourceElementId="p-73f0bb8b-4d3d769b" sourceObject="1" targetElement="0" targetElementId="p-9c53ad98-1aa1b210" targetObject="4" type="placeFusion"/>
+        <link sourceElement="2" sourceElementId="p-73f0bb8b-4d3d769b" sourceObject="1" targetElement="0" targetElementId="p-9c53ad98-1aa1b210" targetObject="3" type="placeFusion"/>
         <link sourceElement="0" sourceElementId="p-5432ba4e-8c4aa541" sourceObject="2" targetElement="1" targetElementId="p-cf615345-8c4aa541" targetObject="0" type="placeFusion"/>
-        <link sourceElement="2" sourceElementId="p-b9bd1343-4d3d769b" sourceObject="2" targetElement="6" targetElementId="p-beb26467-0da1ef12" targetObject="4" type="placeFusion"/>
-        <link sourceElement="0" sourceElementId="p-68324eec-29c2c02a" sourceObject="3" targetElement="3" targetElementId="p-7f483c44-29c2c02a" targetObject="1" type="placeFusion"/>
-        <link sourceElement="2" sourceElementId="p-6f5d2b91-8c4aa541" sourceObject="3" targetElement="1" targetElementId="p-cf615345-8c4aa541" targetObject="0" type="placeFusion"/>
-        <link sourceElement="4" sourceElementId="p-bf03a969-6950810f" sourceObject="3" targetElement="5" targetElementId="p-e959698f-dd13c5d0" targetObject="4" type="placeFusion"/>
+        <link sourceElement="2" sourceElementId="p-b9bd1343-4d3d769b" sourceObject="2" targetElement="5" targetElementId="p-beb26467-0da1ef12" targetObject="3" type="placeFusion"/>
       </petriObjectLinks>
     </toolspecific>
   </net>
