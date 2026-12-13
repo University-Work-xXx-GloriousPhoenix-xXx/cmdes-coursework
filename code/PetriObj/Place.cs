@@ -4,6 +4,7 @@ public sealed class Place(string name, int marks = 0)
 {
     private double _area;
     private double _period;
+    private readonly List<Transition> _holders = [];
 
     public string Name { get; } = name;
     public int Marks { get; private set; } = marks;
@@ -18,6 +19,16 @@ public sealed class Place(string name, int marks = 0)
     }
 
     internal void Remove() => Marks--;
+
+    internal void AddHolder(Transition transition) => _holders.Add(transition);
+
+    /// <summary>Переривання переходів, що утримують позицію, яка лишилась без маркерів.</summary>
+    internal void InterruptHolders(double time)
+    {
+        foreach (var t in _holders)
+            if (t.InterruptedBy(this))
+                t.Interrupt(time);
+    }
 
     internal void Accumulate(double dt)
     {

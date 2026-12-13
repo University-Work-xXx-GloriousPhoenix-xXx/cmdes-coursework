@@ -7,10 +7,10 @@ public sealed class MainlineModel
     private readonly Parameters _p;
     private readonly Place _storage;
     private readonly Place _mainActive;
-    private readonly Transition _processMain, _toProcessed, _toStorage, _processExtra;
+    private readonly Transition _processMain, _processExtra;
 
     private readonly LinkedList<double> _queue = new();
-    private double _mainMessage, _mainOutput, _extraMessage;
+    private double _mainMessage, _extraMessage;
 
     public Model Model { get; }
     public SampleStatistics TransferTime { get; } = new();
@@ -23,23 +23,21 @@ public sealed class MainlineModel
         var random = new Random(seed);
 
         var generator = Generator(random, out _storage);
-        var breaks = BreaksRepair(random, out _mainActive, out var extraActive, out var transferActive);
-        var main = Channel("Main channel", "Main", random, _storage, _mainActive, out var mainOutput);
-        var extra = Channel("Extra channel", "Extra", random, _storage, extraActive, out _);
-        var interruption = Interruption(mainOutput, _storage, transferActive);
+        var breaks = BreaksRepair(random, out _mainActive, out var extraActive);
+        // the main channel can fail, so its transfer holds Main active and is interrupted at the
+        // moment of failure; the backup channel finishes a transfer started before it is switched off
+        var main = Channel("Main channel", "Main", random, _storage, _mainActive, interruptible: true);
+        var extra = Channel("Extra channel", "Extra", random, _storage, extraActive, interruptible: false);
 
-        Model = new Model([generator, main, extra, interruption, breaks], random);
+        Model = new Model([generator, main, extra, breaks], random);
 
         _processMain = main["Process"];
-        _toProcessed = interruption["To processed"];
-        _toStorage = interruption["To storage"];
         _processExtra = extra["Process"];
 
         generator["Receive"].OnExit += t => _queue.AddLast(t);
         _processMain.OnEnter += _ => _mainMessage = Dequeue();
-        _processMain.OnExit += _ => _mainOutput = _mainMessage;
-        _toStorage.OnExit += _ => _queue.AddFirst(_mainOutput);
-        _toProcessed.OnExit += t => Deliver(t, _mainOutput);
+        _processMain.OnExit += t => Deliver(t, _mainMessage);
+        _processMain.OnInterrupt += _ => _queue.AddFirst(_mainMessage);
         _processExtra.OnEnter += _ => _extraMessage = Dequeue();
         _processExtra.OnExit += t => Deliver(t, _extraMessage);
         Model.StatisticsReset += TransferTime.Reset;
@@ -52,7 +50,7 @@ public sealed class MainlineModel
             throw new InvalidOperationException("Черга повідомлень не відповідає маркуванню Storage.");
 
         var period = endTime - warmup;
-        int main = _toProcessed.Exited, extra = _processExtra.Exited, interrupted = _toStorage.Exited;
+        int main = _processMain.Exited, extra = _processExtra.Exited, interrupted = _processMain.Interrupted;
         var profit = main * (_p.ProfitMain - _p.PenaltyPerSecond * _p.K)
                    + extra * (_p.ProfitBackup - _p.PenaltyPerSecond * _p.K);
 
@@ -97,35 +95,24 @@ public sealed class MainlineModel
     }
 
     private PetriObject Channel(string name, string label, Random random,
-        Place storage, Place active, out Place output)
+        Place storage, Place active, bool interruptible)
     {
         var o = new PetriObject(name);
         var free = new Place($"{label} free", 1);
-        output = new Place($"{label} output");
-        o.Add(new Transition("Process", Dist.Unif(random, _p.TransmitMean, _p.TransmitDev), priority: 1))
-            .In(storage).In(free).Info(active).Out(free).Out(output);
-        return o;
-    }
-
-    private static PetriObject Interruption(Place mainOutput, Place storage, Place transferActive)
-    {
-        var o = new PetriObject("Interruption");
-        var processed = new Place("Processed");
-        var interrupted = new Place("Interrupted");
-        o.Add(new Transition("To processed", Dist.Const(0)))
-            .In(mainOutput).Out(processed);
-        o.Add(new Transition("To storage", Dist.Const(0), priority: 1))
-            .In(mainOutput).Info(transferActive).Out(storage).Out(interrupted);
+        var output = new Place($"{label} output");
+        var process = o.Add(new Transition("Process", Dist.Unif(random, _p.TransmitMean, _p.TransmitDev), priority: 1))
+            .In(storage).In(free).Out(free).Out(output);
+        if (interruptible) process.Hold(active);
+        else process.Info(active);
         return o;
     }
 
     private PetriObject BreaksRepair(Random random,
-        out Place mainActive, out Place extraActive, out Place transferActive)
+        out Place mainActive, out Place extraActive)
     {
         var o = new PetriObject("Breaks&Repair");
         mainActive = new Place("Main active", 1);
         extraActive = new Place("Extra active");
-        transferActive = new Place("Transfer active");
         var repaired = new Place("Repaired", 1);
         var broken = new Place("Broken");
         var toDeactivate = new Place("To deactivate");
@@ -133,7 +120,7 @@ public sealed class MainlineModel
         var toReactivate = new Place("To reactivate");
 
         o.Add(new Transition("Break timeout", Dist.Unif(random, _p.FailureMean + _p.K, _p.FailureDev)))
-            .In(repaired).Out(toDeactivate).Out(broken).Out(transferActive);
+            .In(repaired).Out(toDeactivate).Out(broken);
         o.Add(new Transition("Deactivate main", Dist.Const(0)))
             .In(toDeactivate).In(mainActive).Out(toActivate);
         o.Add(new Transition("Activate extra", Dist.Const(_p.BackupStartup)))
@@ -141,7 +128,7 @@ public sealed class MainlineModel
         o.Add(new Transition("Repair timeout", Dist.Unif(random, _p.RepairMean, _p.RepairDev)))
             .In(broken).Out(repaired).Out(toReactivate);
         o.Add(new Transition("Reactivate main", Dist.Const(0)))
-            .In(toReactivate).In(extraActive).In(transferActive).Out(mainActive);
+            .In(toReactivate).In(extraActive).Out(mainActive);
         return o;
     }
 }

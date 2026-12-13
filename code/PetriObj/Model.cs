@@ -92,6 +92,7 @@ public sealed class Model
             {
                 t.OnEnter += time => w.WriteLine($"{time,12:F3}  вхід   {obj.Name}.{t.Name}");
                 t.OnExit += time => w.WriteLine($"{time,12:F3}  вихід  {obj.Name}.{t.Name}");
+                t.OnInterrupt += time => w.WriteLine($"{time,12:F3}  переривання  {obj.Name}.{t.Name}");
             }
     }
 
