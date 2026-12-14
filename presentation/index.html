@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Магістральний канал передачі даних — доповідь</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --ink: #14213D;
+  --paper: #F7F6F2;
+  --card: #FFFDF8;
+  --line: #E3DFD3;
+  --soft: #4A5568;
+  --accent: #C4561F;
+  --accent-light: #F0915A;
+  --blue: #2F6FB5;
+  --on-dark: #F2EFE6;
+  --on-dark-soft: #BFC8D6;
+}
+
+body { font-family: 'Inter', Arial, sans-serif; color: var(--ink); }
+
+section {
+  padding: 128px;
+  background: var(--paper);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+section.dark { background: var(--ink); color: var(--on-dark); }
+
+h1 { font-family: 'Rubik', Georgia, sans-serif; font-size: 88px; font-weight: 600; line-height: 1.08; }
+h2 { font-family: 'Rubik', Georgia, sans-serif; font-size: 60px; font-weight: 600; line-height: 1.1; color: var(--ink); }
+h3 { font-family: 'Rubik', Georgia, sans-serif; font-size: 32px; font-weight: 600; line-height: 1.2; color: var(--ink); }
+p { font-size: 28px; line-height: 1.4; color: var(--soft); }
+
+.dark h1, .dark h2, .dark h3 { color: var(--on-dark); }
+.dark p { color: var(--on-dark-soft); }
+
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); }
+.dark .eyebrow { color: var(--accent-light); }
+
+.head { display: flex; flex-direction: column; gap: 12px; }
+
+.cols { display: flex; gap: 56px; align-items: center; flex: 1; }
+.col { display: flex; flex-direction: column; gap: 24px; flex: 1; }
+.row { display: flex; gap: 32px; align-items: stretch; }
+
+.card {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 26px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: rise 500ms ease-out both;
+  animation-delay: calc(var(--i, 0) * 120ms);
+}
+.card p { font-size: 26px; line-height: 1.35; }
+.card.hot { border-color: var(--accent); }
+.card.cool { border-color: var(--blue); }
+.dark .card { background: #1E2D4F; border-color: #33466F; }
+.dark .card p { color: var(--on-dark-soft); font-size: 30px; }
+.dark .thanks, .thanks { font-family: 'Rubik', Georgia, sans-serif; font-size: 44px; color: var(--on-dark); margin-top: auto; }
+
+.card .big, .big { font-family: 'Rubik', Georgia, sans-serif; font-size: 56px; font-weight: 600; line-height: 1.1; color: var(--ink); }
+.card .label, .label { font-size: 24px; line-height: 1.3; color: var(--soft); }
+.card .tag, .tag { font-size: 24px; font-weight: 600; color: var(--accent); }
+
+.figure { background: #FFFFFF; border: 2px solid var(--line); border-radius: 16px; animation: fade 600ms ease-out both; }
+
+.code {
+  background: var(--ink);
+  border-radius: 16px;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: rise 500ms ease-out both;
+  animation-delay: 360ms;
+}
+.code p { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.45; color: var(--on-dark-soft); white-space: nowrap; }
+.code .hl { color: var(--accent-light); font-weight: 600; }
+.code .ok { color: #8FD0A8; font-weight: 600; }
+
+.note { font-size: 24px; color: var(--soft); }
+
+.bullets { display: flex; flex-direction: column; gap: 22px; }
+.bullets p { font-size: 30px; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes fade { from { opacity: 0; } }
+
+
+html, body { margin: 0; height: 100%; background: #0B1222; overflow: hidden; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; }
+#stage > section { position: absolute; inset: 0; width: 1920px; height: 1080px; box-sizing: border-box; display: none; overflow: hidden; }
+#stage > section.on { display: flex; }
+#stage h1, #stage h2, #stage h3, #stage p { margin: 0; }
+#stage section aside { display: none; }
+.xs { clip-path: polygon(0 30%, 60% 30%, 60% 0, 100% 50%, 60% 100%, 60% 70%, 0 70%); }
+#bar { position: fixed; right: 16px; bottom: 12px; font: 14px/1 Inter, sans-serif; color: #8A94A6; user-select: none; }
+#notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 40vh; overflow: auto; display: none;
+  background: rgba(11, 18, 34, .95); color: #F2EFE6; font: 20px/1.5 Inter, sans-serif; padding: 20px 32px 36px; }
+#notes.on { display: block; }
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { overflow: visible; height: auto; background: none; }
+  #stage { position: static; transform: none !important; }
+  #stage > section { position: relative; display: flex !important; page-break-after: always; }
+  #bar, #notes { display: none !important; }
+}
+
+</style>
+</head>
+<body>
+<div id="stage">
+<section id="cover" class="dark" lang="uk" style="justify-content:center; gap:48px;" data-transition="fade">
+<p class="eyebrow">Курсова робота · Моделювання систем</p>
+<h1 style="width:1500px;">Імітаційна модель магістрального каналу передачі даних на основі формалізму Петрі-об’єктної моделі</h1>
+<div class="head" style="gap:8px;">
+<p style="font-size:32px; color:#F2EFE6;">Приходько Роман Юрійович, група ІП-34</p>
+<p>Керівник: асистент Коринецький Дмитро Сергійович</p>
+<p>КПІ ім. Ігоря Сікорського · 2026</p>
+</div>
+<aside>[0:00–0:10] Добрий день. Тема моєї курсової роботи — імітаційна модель магістрального каналу передачі даних на основі формалізму Петрі-об’єктної моделі.</aside>
+</section>
+<section id="task" lang="uk" data-transition="fade">
+<div class="head">
+<p class="eyebrow">Об’єкт моделювання</p>
+<h2>Система і задача</h2>
+</div>
+<div class="row" style="align-items:center; gap:24px;">
+<div class="card" style="--i:0; width:340px;"><h3>Повідомлення</h3><p>надходять через 9 ± 5 с</p></div>
+<div class="xs" kind="arrow-right" style="width:56px; height:28px; background:#9AA3AE;"></div>
+<div class="card" style="--i:1; width:340px;"><h3>Накопичувач</h3><p>спільна черга обох каналів</p></div>
+<div class="xs" kind="arrow-right" style="width:56px; height:28px; background:#9AA3AE;"></div>
+<div class="col" style="gap:20px;">
+<div class="card cool" style="--i:2;"><h3>Основний канал</h3><p>передача 7 ± 3 с · 50 у.о. за повідомлення</p></div>
+<div class="card" style="--i:3;"><h3>Резервний канал</h3><p>вмикається за 2 с після збою · 25 у.о.</p></div>
+</div>
+</div>
+<div class="row">
+<div class="card hot" style="--i:4; flex:1;"><h3>Збої основного каналу</h3><p>кожні 200 + k ± 35 с, відновлення 70 ± 7 с. Збій перериває передачу — повідомлення передається заново з самого початку.</p></div>
+<div class="card" style="--i:5; flex:1;"><h3>Мета моделювання</h3><p>Знайти приріст k напрацювання на відмову, за якого прибуток за годину максимальний, якщо кожне повідомлення дешевшає на 0,03k у.о.</p></div>
+</div>
+<aside>[0:10–0:35] Повідомлення надходять у спільний накопичувач і передаються основним каналом. В основному каналі трапляються збої: передача переривається, а на час відновлення вмикається резервний канал, який удвічі менш прибутковий. Надійність основного каналу можна підвищити, але за це доводиться платити з кожного повідомлення. Мета — знайти таке підвищення надійності, за якого прибуток за годину максимальний, і оцінити характеристики системи в цьому режимі.</aside>
+</section>
+<section id="model" lang="uk" data-transition="fade">
+<div class="head">
+<p class="eyebrow">Формалізована модель</p>
+<h2>Петрі-об’єктна модель: 3 типи, 4 об’єкти</h2>
+</div>
+<img class="figure" src="img/links.png" alt="Зв’язки між Петрі-об’єктами: Generator з’єднаний через позицію Storage з Main channel і Extra channel, які через позиції Active з’єднані з Breaks&amp;Repair" style="width:1664px; height:460px; object-fit:contain;">
+<div class="row" style="gap:24px;">
+<div class="card" style="--i:1; flex:1;"><h3>Generator</h3><p>надходження повідомлень у накопичувач Storage</p></div>
+<div class="card cool" style="--i:2; flex:1;"><h3>Channel × 2</h3><p>основний і резервний — екземпляри одного типу</p></div>
+<div class="card" style="--i:3; flex:1;"><h3>Breaks&amp;Repair</h3><p>збої, відновлення, перемикання каналів</p></div>
+</div>
+<aside>[0:35–1:10] Систему я поділив на чотири Петрі-об’єкти трьох типів. Generator створює потік повідомлень. Основний і резервний канали — два екземпляри одного типу Channel: обидва беруть повідомлення зі спільної позиції Storage, яка і є накопичувачем. Breaks&amp;Repair моделює збої і відновлення та вмикає або вимикає канали через позиції Main active і Extra active. Якщо ототожнити спільні позиції, модель зводиться до звичайної мережі Петрі.</aside>
+</section>
+<section id="hold" lang="uk" data-transition="fade">
+<div class="head">
+<p class="eyebrow">Доповнення формалізму</p>
+<h2>Дуга утримання: переривання в момент збою</h2>
+</div>
+<div class="cols">
+<img class="figure" src="img/type-channel.png" alt="Мережа Петрі-об’єкта Channel: позиції Storage, Free, Active, Output і перехід Process; від Active до Process веде пунктирна дуга з подвійним незафарбованим наконечником" style="width:640px; height:594px; object-fit:contain;">
+<div class="col">
+<div class="card" style="--i:1;"><h3>Як інформаційна дуга</h3><p>для запуску переходу в позиції потрібен маркер, але перехід його не забирає</p></div>
+<div class="card hot" style="--i:2;"><h3>Умова діє всю затримку</h3><p>позиція втратила маркер — запуск переривається, забрані маркери повертаються у вхідні позиції</p></div>
+<div class="card cool" style="--i:3;"><h3>Вид дуги — параметр екземпляра</h3><p>Main channel — дуга утримання, Extra channel — інформаційна: розпочату резервом передачу завершено</p></div>
+</div>
+</div>
+<aside>[1:10–1:50] Головна складність — переривання передачі. У мережі Петрі запущений перехід не можна скасувати: маркери вже забрано, і вони вийдуть після затримки, що б не сталося. А за умовою збій має перервати передачу саме в момент збою. Тому я доповнив формалізм дугою утримання. Як інформаційна дуга, вона вимагає маркер у позиції Active, але перевіряє його протягом усієї затримки. Щойно Breaks&amp;Repair забирає маркер, запуск переривається, повідомлення повертається на початок черги, а канал звільняється. В основному каналі це дуга утримання, у резервному — звичайна інформаційна, тому обидва канали лишаються одним типом.</aside>
+</section>
+<section id="algorithm" lang="uk" data-transition="fade">
+<div class="head">
+<p class="eyebrow">Алгоритм імітації · бібліотека PetriObj, C#</p>
+<h2>Спрощений PetriObjectModelPaint</h2>
+</div>
+<div class="cols" style="align-items:flex-start;">
+<div class="col" style="flex:1.25; gap:20px;">
+<div class="card" style="--i:0; gap:14px;">
+<h3>Вилучено — модель цього не використовує</h3>
+<p>• багатоканальні переходи: перехід зберігає один момент виходу маркерів, а не список</p>
+<p>• кратність дуг: завжди 1, перехід забирає і додає рівно один маркер</p>
+<p>• ймовірності запуску: конфлікти розв’язують лише пріоритети</p>
+<p>• закони розподілу, крім детермінованого і рівномірного</p>
+<p>• графічний редактор, анімація, збереження мереж</p>
+</div>
+<div class="card hot" style="--i:1;"><h3>Додано — дуга утримання</h3><p>перехід переривається під час затримки</p></div>
+<div class="card cool" style="--i:2;"><h3>Збережено</h3><p>найближча подія шукається серед 4 об’єктів</p></div>
+</div>
+<div class="col" style="flex:1; gap:20px;">
+<img class="figure" src="img/compare.png" alt="Дві стовпчикові діаграми. Обсяг ядра: PetriObj — 253 рядки коду, PetriObjectModelPaint — 2343. Час серії з 20 прогонів: PetriObj — 1,62 с, версія з переходами як в оригіналі — 1,67 с, інтервали розкиду перекриваються" style="height:600px; width:auto; align-self:center;">
+<p class="note">Код ядра в 9 разів менший; швидкість та сама — різниця ≈&nbsp;3&nbsp;% у межах розкиду замірів</p>
+</div>
+</div>
+<aside>[1:50–2:40] Алгоритм імітації я реалізував мовою C# як спрощену бібліотеку за зразком PetriObjectModelPaint — методичні рекомендації це дозволяють, якщо спрощення відповідають задачі. Я вилучив усе, чого модель не використовує: кожен перехід одноканальний, тому зберігає один момент виходу замість списку; усі дуги мають кратність один; конфлікти розв’язуються лише пріоритетами, без імовірностей; із законів розподілу лишилися детермінований і рівномірний. Натомість додано дугу утримання: її перевіряє крок входу маркерів. У результаті ядро бібліотеки вдев’ятеро менше за оригінал і його легко перевірити. Швидкість я теж порівняв — з версією, де переходи влаштовані як в оригіналі: вона практично та сама, бо в моделі всі переходи одноканальні. Тобто виграш спрощень — у простоті коду, а не у швидкості.</aside>
+</section>
+<section id="verification" lang="uk" data-transition="fade">
+<div class="head">
+<p class="eyebrow">Верифікація</p>
+<h2>Модель збігається з аналітичними оцінками</h2>
+</div>
+<p class="label">Базові значення, T = 198 000 с · модель / оцінка</p>
+<div class="row" style="gap:24px;">
+<div class="card" style="--i:0; flex:1;"><p class="label">Готовність основного каналу</p><p class="big">0,740 / 0,741</p></div>
+<div class="card" style="--i:1; flex:1;"><p class="label">Перервані передачі</p><p class="big">543 / 557</p></div>
+</div>
+<div class="row" style="gap:24px;">
+<div class="card hot" style="--i:2; flex:1;"><p class="label">Сумарне завантаження каналів</p><p class="big">0,784 / 0,787</p><p>оцінка враховує, що перервана передача займає канал лише до моменту збою</p></div>
+<div class="card" style="--i:3; flex:1;"><p class="label">Середній час передачі, с (формула Літтла)</p><p class="big">8,68 / 8,68</p></div>
+</div>
+<p>13 варіантів вхідних змінних: усі характеристики змінюються в очікуваному напрямку, відхилення від оцінок малі.</p>
+<aside>[2:40–3:00] Модель я перевірив на тринадцяти варіантах вхідних параметрів: характеристики змінюються в очікуваному напрямку і збігаються з аналітичними оцінками — готовністю каналу, завантаженням і формулою Літтла. Збіг завантаження з оцінкою, де перервана передача займає канал лише до збою, підтверджує, що переривання працює правильно. Протокол подій теж це показує: збій перериває передачу в ту ж мить, а резервний канал першим бере саме перерване повідомлення.</aside>
+</section>
+<section id="plan" lang="uk" data-transition="fade">
+<div class="head">
+<p class="eyebrow">Експериментальне дослідження</p>
+<h2>План експерименту</h2>
+</div>
+<div class="cols" style="align-items:center;">
+<img class="figure" src="img/transient.png" alt="Середній прибуток на інтервалі від 0 до t у п’яти пробних прогонах за k = 0: на початку криві розходяться, після позначки T = 34 000 с зближуються" style="width:1000px; height:507px; object-fit:contain;">
+<div class="col" style="gap:20px;">
+<div class="card" style="--i:0;"><h3>Тривалість прогону</h3><p>перехідний період за 5 пробними прогонами — не більше 92 000 с; прогін 200 000 с, перші 2000 с відкидаються</p></div>
+<div class="card" style="--i:1;"><h3>20 прогонів у серії</h3><p>точність прибутку 0,23 % з довірчою ймовірністю 0,95</p></div>
+<div class="card hot" style="--i:2;"><h3>Перебір k</h3><p>від 0 до 300 с з кроком 25 с; біля оптимуму — крок 5 с і 320 прогонів</p></div>
+</div>
+</div>
+<aside>[3:00–3:15] За пробними прогонами я визначив тривалість перехідного періоду і взяв прогін із запасом. Кількість прогонів у серії забезпечує точність прибутку краще за чверть відсотка. Спочатку перебрав k з великим кроком на всьому діапазоні, а біля оптимуму уточнив з дрібнішим кроком і більшою кількістю прогонів.</aside>
+</section>
+<section id="results" lang="uk" data-transition="fade">
+<div class="head">
+<p class="eyebrow">Експериментальне дослідження · результат</p>
+<h2>Найкращий режим — k* = 0</h2>
+</div>
+<div class="cols" style="align-items:center;">
+<img class="figure" src="img/profit-k.png" alt="Графік залежності прибутку P від k з довірчими інтервалами: прибуток монотонно спадає від приблизно 17 170 у.о./год за k = 0 до приблизно 15 050 у.о./год за k = 300 с; максимум позначено k* = 0" style="width:1060px; height:537px; object-fit:contain;">
+<div class="col" style="gap:20px;">
+<div class="card hot" style="--i:0;"><p class="label">Прибуток за k* = 0, у.о./год</p><p class="big">17 169 ± 39</p></div>
+<div class="card" style="--i:1;"><h3>Уточнення, 320 прогонів</h3><p>k = 5 і 10 с — різниця в межах похибки, з k = 15 с прибуток значуще менший</p></div>
+<div class="card cool" style="--i:2;"><h3>Чому</h3><p>+1 с надійності дає ≈ 9,6 у.о./год, а плата за неї ≈ 12 у.о./год</p></div>
+</div>
+</div>
+<aside>[3:15–3:45] Головний результат: прибуток спадає зі збільшенням надійності на всьому діапазоні, тож найкращий режим — не підвищувати надійність основного каналу взагалі. Уточнення біля нуля показало, що вже невеликі значення k дають значуще менший прибуток. Пояснення просте: кожна додаткова секунда надійності дає трохи більше повідомлень основним каналом, але плата з усіх повідомлень більша за цю вигоду.</aside>
+</section>
+<section id="characteristics" lang="uk" data-transition="fade">
+<div class="head">
+<p class="eyebrow">Експериментальне дослідження · k* = 0</p>
+<h2>Характеристики в оптимальному режимі</h2>
+</div>
+<div class="cols" style="align-items:center;">
+<div class="col" style="gap:20px;">
+<div class="row" style="gap:20px;">
+<div class="card cool" style="--i:0; flex:1;"><p class="big">0,566</p><p class="label">завантаження основного каналу</p></div>
+<div class="card" style="--i:1; flex:1;"><p class="big">0,221</p><p class="label">завантаження резервного каналу</p></div>
+</div>
+<div class="row" style="gap:20px;">
+<div class="card hot" style="--i:2; flex:1;"><p class="big">2,6 %</p><p class="label">передач перервано, 10,3 за годину</p></div>
+<div class="card" style="--i:3; flex:1;"><p class="big">8,76 с</p><p class="label">середній час передачі, СКВ 3,47 с</p></div>
+</div>
+<div class="card" style="--i:4;"><h3>Закон розподілу часу передачі</h3><p>U(4; 10) + очікування: 0 з імовірністю 0,540, інакше експоненційне; χ² = 21,4 &lt; 27,6 — прийнято</p></div>
+</div>
+<img class="figure" src="img/histogram.png" alt="Гістограма часу передачі повідомлення з теоретичними частотами прийнятого закону: рівна ділянка на інтервалі від 4 до 10 с, далі частоти спадають" style="width:860px; height:436px; object-fit:contain;">
+</div>
+<aside>[3:45–4:15] У цьому режимі основний канал зайнятий більше ніж половину часу, резервний — приблизно п’яту частину. Переривається лише мала частка передач, а в черзі повідомлення в середньому чекає менше двох секунд. Час передачі добре описує сума рівномірного часу передачі каналом і часу очікування, яке приблизно для половини повідомлень дорівнює нулю, а для решти розподілене експоненційно. Це підтвердив критерій хі-квадрат.</aside>
+</section>
+<section id="proposals" lang="uk" data-transition="fade">
+<div class="head">
+<p class="eyebrow">Інтерпретація результатів</p>
+<h2>Пропозиції, перевірені на моделі</h2>
+</div>
+<div class="cols" style="align-items:center;">
+<div class="col" style="gap:20px;">
+<div class="card hot" style="--i:0;"><h3>Відновлення за 50 ± 5 с</h3><p>замість 70 ± 7 с: прибуток +574 ± 53 у.о./год (+3,3 %), різниця значуща</p></div>
+<div class="card" style="--i:1;"><h3>Миттєве вмикання резерву</h3><p>прибуток не змінюється — повідомлення лише трохи менше чекають</p></div>
+<div class="card cool" style="--i:2;"><h3>Ціна надійності нижча за 0,02 у.о.</h3><p>лише тоді вигідне k &gt; 0; оптимум k*(c) = √(1750 / c) − 270</p></div>
+</div>
+<img class="figure" src="img/penalty.png" alt="Графік прибутку P від k для чотирьох цін підвищення надійності c: за c = 0,03 прибуток спадає від k = 0, за c = 0,02 майже рівний біля k = 25, за c = 0,015 і 0,01 має максимум приблизно на k = 100 і 175 с" style="width:960px; height:486px; object-fit:contain;">
+</div>
+<aside>[4:15–4:45] Аналіз показав, що прибуток визначає частка часу, коли основний канал справний. Тому вигідніше скоротити час його відновлення: модель показує значущий приріст прибутку. Миттєве вмикання резерву прибуток не змінює. А купувати надійність варто лише за нижчою ціною — для неї я отримав формулу оптимального підвищення, і моделювання її підтвердило.</aside>
+</section>
+<section id="conclusions" class="dark" lang="uk" data-transition="fade">
+<div class="head">
+<p class="eyebrow">Підсумок</p>
+<h2>Висновки</h2>
+</div>
+<div class="row" style="gap:28px;">
+<div class="card" style="--i:0; flex:1;"><h3>Модель</h3><p>3 типи Петрі-об’єктів, 4 об’єкти; формалізм доповнено дугою утримання, тож збій перериває передачу в момент збою</p></div>
+<div class="card" style="--i:1; flex:1;"><h3>Алгоритм</h3><p>бібліотека PetriObj мовою C#; модель верифіковано аналітичними оцінками і протоколом подій</p></div>
+<div class="card" style="--i:2; flex:1;"><h3>Результат</h3><p>k* = 0: платити за надійність невигідно; оцінено характеристики режиму; найвигідніше скоротити відновлення</p></div>
+</div>
+<p class="thanks">Дякую за увагу!</p>
+<aside>[4:45–5:00] Отже, модель побудовано і верифіковано, найкращий режим знайдено, а всі характеристики, яких вимагає завдання, оцінено. Дякую за увагу, готовий відповісти на запитання.</aside>
+</section>
+</div>
+<div id="notes"></div>
+<div id="bar"></div>
+<script>
+
+const slides = [...document.querySelectorAll('#stage > section')];
+const notes = document.getElementById('notes'), bar = document.getElementById('bar');
+let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+function fit() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  document.getElementById('stage').style.transform = `scale(${s}) translate(-50%, -50%)`;
+}
+function show(n) {
+  i = Math.max(0, Math.min(slides.length - 1, n));
+  slides.forEach((s, k) => s.classList.toggle('on', k === i));
+  const a = slides[i].querySelector('aside');
+  notes.textContent = a ? a.textContent : '';
+  bar.textContent = `${i + 1} / ${slides.length}`;
+  history.replaceState(null, '', '#' + (i + 1));
+}
+addEventListener('keydown', e => {
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) show(i + 1);
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) show(i - 1);
+  else if (e.key === 'Home') show(0);
+  else if (e.key === 'End') show(slides.length - 1);
+  else if (e.key === 'n' || e.key === 'т') notes.classList.toggle('on');
+  else if (e.key === 'f' || e.key === 'а') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  else return;
+  e.preventDefault();
+});
+addEventListener('click', e => { if (!notes.contains(e.target)) show(i + (e.clientX > innerWidth / 3 ? 1 : -1)); });
+addEventListener('resize', fit);
+fit(); show(i);
+
+</script>
+</body>
+</html>

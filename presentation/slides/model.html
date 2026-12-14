@@ -1,0 +1,13 @@
+<section id="model" lang="uk" data-transition="fade">
+<div class="head">
+<p class="eyebrow">Формалізована модель</p>
+<h2>Петрі-об’єктна модель: 3 типи, 4 об’єкти</h2>
+</div>
+<img class="figure" src="/_blob/e36a80c2f49178017435a84bae03e7dc" alt="Зв’язки між Петрі-об’єктами: Generator з’єднаний через позицію Storage з Main channel і Extra channel, які через позиції Active з’єднані з Breaks&amp;Repair" style="width:1664px; height:460px; object-fit:contain;">
+<div class="row" style="gap:24px;">
+<div class="card" style="--i:1; flex:1;"><h3>Generator</h3><p>надходження повідомлень у накопичувач Storage</p></div>
+<div class="card cool" style="--i:2; flex:1;"><h3>Channel × 2</h3><p>основний і резервний — екземпляри одного типу</p></div>
+<div class="card" style="--i:3; flex:1;"><h3>Breaks&amp;Repair</h3><p>збої, відновлення, перемикання каналів</p></div>
+</div>
+<aside>[0:35–1:10] Систему я поділив на чотири Петрі-об’єкти трьох типів. Generator створює потік повідомлень. Основний і резервний канали — два екземпляри одного типу Channel: обидва беруть повідомлення зі спільної позиції Storage, яка і є накопичувачем. Breaks&amp;Repair моделює збої і відновлення та вмикає або вимикає канали через позиції Main active і Extra active. Якщо ототожнити спільні позиції, модель зводиться до звичайної мережі Петрі.</aside>
+</section>
