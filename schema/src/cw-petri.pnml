@@ -19,7 +19,7 @@
           <text>1</text>
         </initialMarking>
         <graphics>
-          <position x="-763" y="-40"/>
+          <position x="-540" y="-40"/>
         </graphics>
       </place>
       <place id="p-p2-99fc5b8d">
@@ -27,7 +27,7 @@
           <text>Storage</text>
         </name>
         <graphics>
-          <position x="-595" y="-42"/>
+          <position x="-370" y="-42"/>
         </graphics>
       </place>
       <place id="p-p1-308f4a75">
@@ -35,7 +35,7 @@
           <text>To deactivate</text>
         </name>
         <graphics>
-          <position x="130" y="82"/>
+          <position x="170" y="82"/>
         </graphics>
       </place>
       <place id="p-p4-95ac7214">
@@ -46,7 +46,7 @@
           <text>1</text>
         </initialMarking>
         <graphics>
-          <position x="65" y="-17"/>
+          <position x="105" y="-17"/>
         </graphics>
       </place>
       <place id="p-p5-6dd3287b">
@@ -57,7 +57,7 @@
           <text>1</text>
         </initialMarking>
         <graphics>
-          <position x="-142" y="-179"/>
+          <position x="-100" y="-179"/>
         </graphics>
       </place>
       <place id="p-p6-10bf0fec">
@@ -65,7 +65,7 @@
           <text>Extra active</text>
         </name>
         <graphics>
-          <position x="-148" y="193"/>
+          <position x="-100" y="193"/>
         </graphics>
       </place>
       <place id="p-p2-d62f973c">
@@ -73,7 +73,7 @@
           <text>Processed extra</text>
         </name>
         <graphics>
-          <position x="-597" y="192"/>
+          <position x="-370" y="192"/>
         </graphics>
       </place>
       <place id="p-p7-ddcdaaaf">
@@ -81,7 +81,7 @@
           <text>Broken</text>
         </name>
         <graphics>
-          <position x="-67" y="-18"/>
+          <position x="-27" y="-18"/>
         </graphics>
       </place>
       <place id="p-p8-441f04d6">
@@ -89,7 +89,7 @@
           <text>To reactivate</text>
         </name>
         <graphics>
-          <position x="-146" y="-45"/>
+          <position x="-100" y="-45"/>
         </graphics>
       </place>
       <place id="p-p9-382d4390">
@@ -105,7 +105,7 @@
           <text>Processed main</text>
         </name>
         <graphics>
-          <position x="-476" y="-177"/>
+          <position x="-370" y="-177"/>
         </graphics>
       </place>
       <place id="p-p1-228a838c">
@@ -116,7 +116,7 @@
           <text>1</text>
         </initialMarking>
         <graphics>
-          <position x="-289" y="-286"/>
+          <position x="-239" y="-286"/>
         </graphics>
       </place>
       <place id="p-p2-ca318f6e">
@@ -127,7 +127,7 @@
           <text>1</text>
         </initialMarking>
         <graphics>
-          <position x="-448" y="316"/>
+          <position x="-239" y="316"/>
         </graphics>
       </place>
       <transition id="t-t1-972cee87">
@@ -141,7 +141,7 @@
           <distribution>unif</distribution>
         </toolspecific>
         <graphics>
-          <position x="-679" y="-41"/>
+          <position x="-455" y="-41"/>
         </graphics>
       </transition>
       <transition id="t-t2-e18e4d80">
@@ -156,7 +156,7 @@
           <distribution>unif</distribution>
         </toolspecific>
         <graphics>
-          <position x="-444" y="193"/>
+          <position x="-238" y="193"/>
         </graphics>
       </transition>
       <transition id="t-t1-6e3e5a88">
@@ -170,7 +170,7 @@
           <distribution>unif</distribution>
         </toolspecific>
         <graphics>
-          <position x="-1" y="82"/>
+          <position x="39" y="82"/>
         </graphics>
       </transition>
       <transition id="t-t1-a7ec6f08">
@@ -178,7 +178,7 @@
           <text>Reactivate main</text>
         </name>
         <graphics>
-          <position x="-291" y="-45"/>
+          <position x="-241" y="-45"/>
         </graphics>
       </transition>
       <transition id="t-t2-a4c0ab5a">
@@ -200,7 +200,7 @@
           <distribution>unif</distribution>
         </toolspecific>
         <graphics>
-          <position x="-2" y="-123"/>
+          <position x="38" y="-123"/>
         </graphics>
       </transition>
       <transition id="t-t4-8adf96b7">
@@ -212,7 +212,7 @@
           <delayMeanValue>2.0</delayMeanValue>
         </toolspecific>
         <graphics>
-          <position x="0" y="193"/>
+          <position x="40" y="193"/>
         </graphics>
       </transition>
       <transition id="t-t1-9fa6eee8">
@@ -227,7 +227,7 @@
           <distribution>unif</distribution>
         </toolspecific>
         <graphics>
-          <position x="-288" y="-178"/>
+          <position x="-238" y="-178"/>
         </graphics>
       </transition>
       <arc id="arc-cd2f45ef" source="p-p1-f508d6a8" target="t-t1-972cee87">
