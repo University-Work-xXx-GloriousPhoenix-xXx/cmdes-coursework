@@ -28,11 +28,6 @@ public sealed class Transition(string name, Func<double> delay, int priority = 0
 
     public Transition Info(Place place) { _informational.Add(place); return this; }
 
-    /// <summary>
-    /// Дуга утримання: як інформаційна дуга, маркер у позиції потрібен для запуску і не
-    /// забирається, але умова перевіряється весь час затримки. Якщо позиція втрачає маркер,
-    /// запуск переходу переривається, а забрані маркери повертаються у вхідні позиції.
-    /// </summary>
     public Transition Hold(Place place)
     {
         _holding.Add(place);
@@ -53,7 +48,6 @@ public sealed class Transition(string name, Func<double> delay, int priority = 0
         foreach (var place in _inputs) place.Remove();
         NextTime = time + delay();
         OnEnter?.Invoke(time);
-        // a held place emptied by this firing interrupts the transitions that hold it
         foreach (var place in _inputs) place.InterruptHolders(time);
     }
 

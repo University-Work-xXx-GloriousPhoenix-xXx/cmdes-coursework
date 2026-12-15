@@ -1,4 +1,3 @@
-// Hypothetical distribution laws with parameters estimated from the sample
 abstract record Fit(int Parameters, string Description)
 {
     public abstract double Cdf(double x);
@@ -21,7 +20,6 @@ record Normal(double Mean, double Sd) : Fit(2, $"нормальний, сере�
     public override double Cdf(double x) =>
         double.IsNegativeInfinity(x) ? 0 : double.IsPositiveInfinity(x) ? 1 : 0.5 * Erfc(-(x - Mean) / (Sd * Math.Sqrt(2)));
 
-    // Complementary error function, Numerical Recipes approximation with error below 1.2e-7
     private static double Erfc(double x)
     {
         var z = Math.Abs(x);
@@ -33,13 +31,11 @@ record Normal(double Mean, double Sd) : Fit(2, $"нормальний, сере�
     }
 }
 
-// Gamma law with shape a and scale b estimated by the method of moments
 record Gamma(double Shape, double Scale) : Fit(2, $"гамма, форма {Shape:F3}, масштаб {Scale:F3}")
 {
     public override double Cdf(double x) =>
         x <= 0 ? 0 : double.IsPositiveInfinity(x) ? 1 : RegularizedLower(Shape, x / Scale);
 
-    // Regularized lower incomplete gamma function P(a, x): series for x < a + 1, continued fraction otherwise
     private static double RegularizedLower(double a, double x)
     {
         var logPrefix = a * Math.Log(x) - x - LogGamma(a);
@@ -70,7 +66,6 @@ record Gamma(double Shape, double Scale) : Fit(2, $"гамма, форма {Shap
         return 1 - Math.Exp(logPrefix) * h;
     }
 
-    // Lanczos approximation of ln Γ(a)
     private static double LogGamma(double a)
     {
         double[] c = [76.18009172947146, -86.50532032941677, 24.01409824083091,
@@ -83,9 +78,6 @@ record Gamma(double Shape, double Scale) : Fit(2, $"гамма, форма {Shap
     }
 }
 
-// Transfer time T = S + W: transmission time S ~ U(a; b) from the model parameters and waiting time W,
-// equal to 0 with probability q and exponential with mean theta otherwise.
-// q and theta are estimated by the method of moments: E W = (1 - q) theta, D W = (1 - q^2) theta^2.
 record Waiting(double A, double B, double Q, double Theta)
     : Fit(2, $"U({A}; {B}) + W, P(W = 0) = {Q:F3}, середнє W > 0: {Theta:F3}")
 {
@@ -105,6 +97,5 @@ record Waiting(double A, double B, double Q, double Theta)
         return Q * uniform + (1 - Q) * (H(x - A) - H(x - B)) / (B - A);
     }
 
-    // Integral of the exponential CDF from 0 to y
     private double H(double y) => y <= 0 ? 0 : y - Theta * (1 - Math.Exp(-y / Theta));
 }

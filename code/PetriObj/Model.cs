@@ -12,8 +12,8 @@ public sealed class Model
     {
         _objects = objects;
         _random = random;
-        _places = objects.SelectMany(o => o.Places).Distinct().ToArray();
-        _transitions = objects.SelectMany(o => o.Transitions).ToArray();
+        _places = [.. objects.SelectMany(o => o.Places).Distinct()];
+        _transitions = [.. objects.SelectMany(o => o.Transitions)];
     }
 
     public TextWriter? Trace { get; set; }
@@ -41,6 +41,7 @@ public sealed class Model
                 ResetStatistics();
                 warmedUp = true;
             }
+
             Accumulate(until - _time);
             _time = until;
             if (next > endTime) break;
@@ -48,6 +49,7 @@ public sealed class Model
             foreach (var obj in Shuffled())
                 if (obj.NextTime == _time)
                     obj.Output(_time);
+
             InputAll();
             TraceMarks();
         }

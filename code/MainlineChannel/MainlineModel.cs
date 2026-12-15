@@ -24,8 +24,6 @@ public sealed class MainlineModel
 
         var generator = Generator(random, out _storage);
         var breaks = BreaksRepair(random, out _mainActive, out var extraActive);
-        // the main channel can fail, so its transfer holds Main active and is interrupted at the
-        // moment of failure; the backup channel finishes a transfer started before it is switched off
         var main = Channel("Main channel", "Main", random, _storage, _mainActive, interruptible: true);
         var extra = Channel("Extra channel", "Extra", random, _storage, extraActive, interruptible: false);
 

@@ -24,14 +24,5 @@
 
 ## Порівняння з PetriObjectModelPaint
 
-- `charts/compare.py` — графік обсягу ядра і часу виконання (`img/compare.png`): пакет `petriobj` оригіналу
-  (коміт 37793cc) — 2343 рядки коду у 20 файлах, PetriObj — 253 рядки у 6 файлах.
-- `benchmark/` — швидкість: та сама модель на PetriObj і на його копії з переходами загального
-  вигляду, як у оригіналі (`Full/`: список моментів виходу, кратність дуг, ймовірності конфліктів).
-  Серія з 20 прогонів по 200 000 с в одному потоці (30 замірів кожної версії, `benchmark/run.sh` → `benchmark/results.csv`): медіана 1,62 с проти 1,67 с, розкид перекривається — спрощення
-  не прискорюють модель, у якій усі переходи одноканальні.
-
-  ```
-  dotnet run -c Release --project presentation/benchmark/BenchSimple
-  dotnet run -c Release --project presentation/benchmark/BenchFull
-  ```
+`charts/code_size.py` — графік обсягу ядра (`img/code-size.png`): пакет `petriobj` оригіналу
+(коміт 37793cc) — 2343 рядки коду у 20 файлах, PetriObj — 253 рядки у 6 файлах.
