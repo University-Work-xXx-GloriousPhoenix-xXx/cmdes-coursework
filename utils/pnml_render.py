@@ -45,7 +45,7 @@ LABEL_OFF = {
     "Break timeout": (0, 26, "center", "top"),
     "To activate": (0, 22, "center", "top"),
     "To deactivate": (0, 22, "center", "top"),
-    "Reactivate main": (-8, -27, "right", "bottom"),
+    "Reactivate main": (-10, 0, "right", "center"),
     "Interrupted": (0, 22, "center", "top"),
     "Extra active": (0, 22, "center", "top"),
 }
