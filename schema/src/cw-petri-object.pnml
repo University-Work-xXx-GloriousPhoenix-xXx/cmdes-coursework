@@ -106,7 +106,7 @@
           <text>Output</text>
         </name>
         <graphics>
-          <position x="329" y="-332"/>
+          <position x="330" y="-332"/>
         </graphics>
       </place>
       <transition id="t-11d60fc9-b6ec7abe">
@@ -121,7 +121,7 @@
           <distribution>unif</distribution>
         </toolspecific>
         <graphics>
-          <position x="330" y="-442"/>
+          <position x="331" y="-442"/>
         </graphics>
       </transition>
       <arc id="arc-9394474f" source="p-ffd5f963-8c4aa541" target="t-11d60fc9-b6ec7abe">
@@ -139,6 +139,7 @@
           <text>1</text>
         </inscription>
         <toolspecific tool="PetriObjModel" version="2.8.1">
+          <informational>true</informational>
           <hold>true</hold>
         </toolspecific>
       </arc>
