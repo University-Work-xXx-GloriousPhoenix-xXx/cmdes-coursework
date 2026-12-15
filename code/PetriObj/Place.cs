@@ -22,7 +22,6 @@ public sealed class Place(string name, int marks = 0)
 
     internal void AddHolder(Transition transition) => _holders.Add(transition);
 
-    /// <summary>Переривання переходів, що утримують позицію, яка лишилась без маркерів.</summary>
     internal void InterruptHolders(double time)
     {
         foreach (var t in _holders)

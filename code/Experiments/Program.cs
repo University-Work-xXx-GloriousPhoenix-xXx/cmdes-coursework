@@ -13,7 +13,6 @@ var warmup = Arg("--warmup", 2_000);
 var runs = (int)Arg("--runs", 20);
 var k = Arg("--k", 0);
 
-// Parameters of the system changed by the proposals of section 5; the rest are from the task
 var task = new Parameters();
 var parameters = task with
 {
@@ -35,7 +34,6 @@ switch (command)
         break;
 }
 
-// Responses of one run: profit per hour and the characteristics of the optimum
 static double[] Responses(Results r) =>
 [
     r.ProfitRate * 3600, r.UtilizationMain, r.UtilizationExtra, r.MainAvailability,
@@ -49,9 +47,6 @@ static string[] ResponseNames() =>
 Results Simulate(double k, int seed, double time, double warmup) =>
     new MainlineModel(parameters with { K = k }, seed).Run(time, warmup);
 
-// Means over the interval of length t after the warmup for several seeds at checkpoints t,
-// to find the run length (methodology, formula 3.1). A run with the same seed and a shorter
-// end time is the prefix of the longer run, so the values of one seed form the trajectory of one run.
 void Transient()
 {
     var seeds = (int)Arg("--seeds", 5);
@@ -79,7 +74,6 @@ void Transient()
     Console.WriteLine($"T(завантаження основного, 0,01) = {Settled(umain, checkpoints, 0.01)} с");
 }
 
-// The first checkpoint after which the means of all seeds differ by less than eps
 static double Settled(double[,] values, double[] checkpoints, double eps)
 {
     var settled = checkpoints[^1];
@@ -94,7 +88,6 @@ static double Settled(double[,] values, double[] checkpoints, double eps)
 
 static double[] Row(double[,] a, int r) => Enumerable.Range(0, a.GetLength(1)).Select(c => a[r, c]).ToArray();
 
-// Pilot series: standard deviations of the responses and the number of runs n = 20 sigma^2 / eps^2
 void Pilot()
 {
     var data = Series(k, runs);
@@ -113,7 +106,6 @@ void Pilot()
 
 static int Needed(double sigma, double eps) => (int)Math.Ceiling(20 * sigma * sigma / (eps * eps));
 
-// Series of runs with seeds 1..n: the same seeds for every k (common random numbers)
 double[][] Series(double kk, int n)
 {
     var data = new double[n][];
@@ -129,11 +121,8 @@ static double StdDev(double[] x)
     return Math.Sqrt(x.Sum(v => (v - m) * (v - m)) / (x.Length - 1));
 }
 
-// Half-width of the confidence interval with probability 0.95 from Chebyshev's inequality
 static double HalfWidth(double[] x) => Math.Sqrt(20) * StdDev(x) / Math.Sqrt(x.Length);
 
-// Profit and characteristics for k = from, from + step, ..., to and the paired difference
-// of profit with k = from (the same seeds, common random numbers)
 void Grid()
 {
     double from = Arg("--from", 0), to = Arg("--to", 300), step = Arg("--step", 25);
@@ -155,7 +144,6 @@ void Grid()
     }
 }
 
-// Characteristics of the system in the chosen mode: mean, standard deviation, half-width
 void Optimum()
 {
     var data = Series(k, runs);
@@ -170,7 +158,6 @@ void Optimum()
     }
 }
 
-// Transfer times of individual messages after the transient period, histogram and the chi-square test
 void Distribution()
 {
     var every = (int)Arg("--every", 1);
@@ -203,7 +190,6 @@ void Distribution()
     Console.WriteLine($"χ² = {chi2:F2}, ступенів свободи {df}, критичне значення (0,05) {ChiSquareCritical(df):F2}");
 }
 
-// Bins of the given width; the last bins are merged until each expects at least 5 values
 static List<Bin> Histogram(List<double> sample, double width, Fit fit, out double chi2, out int df)
 {
     var lo = Math.Floor(sample.Min() / width) * width;
@@ -239,7 +225,6 @@ static List<Bin> Histogram(List<double> sample, double width, Fit fit, out doubl
     return merged;
 }
 
-// Wilson-Hilferty approximation of the chi-square quantile for probability 0.95
 static double ChiSquareCritical(int df)
 {
     const double z = 1.6448536;

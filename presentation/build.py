@@ -20,7 +20,7 @@ BLOBS = {
     "9d37a2c48a53bedef3aed6f37dc1d823": "transient",
     "e36a80c2f49178017435a84bae03e7dc": "links",
     "c4331f9c2dd87d5817af9dc3d0e26c6a": "type-channel",
-    "48517b69eb53e91fdeba70111d6ac1c0": "compare",
+    "c5953244cc55d49a1e635d5fea2bc490": "code-size",
 }
 
 VIEWER_CSS = """
